@@ -19,6 +19,8 @@
 #include <QMessageBox>
 #include <QScrollArea>
 #include <QApplication>
+#include <QFileInfo>
+#include <QStandardPaths>
 
 SettingsPage::SettingsPage(QWidget* parent)
     : BasePage("设置", parent)
@@ -806,12 +808,14 @@ void SettingsPage::buildAboutPanel(QVBoxLayout* parent)
     verLayout->addWidget(verTitle);
 
     struct InfoRow { QString key; QString value; };
+    const QString logDir = QFileInfo(Logger::instance().logFilePath()).absolutePath();
     const QList<InfoRow> infos = {
         {"应用名称", "PromptGen Tool - 提示词生成工具"},
         {"当前版本", QApplication::applicationVersion().isEmpty() ? "1.0.0" : QApplication::applicationVersion()},
         {"构建框架", QString("Qt %1 (MSVC x64)").arg(QT_VERSION_STR)},
         {"数据目录", QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)},
-        {"日志目录", Logger::instance().logDirectory()},
+        {"日志目录", logDir},
+        {"更新源", "Quantum-and-photon/prompt-gen-tool (GitHub Releases)"},
     };
 
     for (const auto& info : infos) {

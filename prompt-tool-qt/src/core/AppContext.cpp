@@ -45,7 +45,11 @@ bool AppContext::initialize()
 
     // 更新服务：清理上次更新遗留的 .old 备份 + 半成品 .part 文件
     logger.info("AppContext", QStringLiteral("[DIAG] 更新服务初始化前"));
-    UpdateService::instance()->initialize();
+    auto* updater = UpdateService::instance();
+    // GitHub Releases 发布源（全量文件 + 原地替换更新）
+    updater->setReleaseFeed(QStringLiteral("Quantum-and-photon/prompt-gen-tool"));
+    updater->setAssetName(QStringLiteral("PromptGenTool.exe"));
+    updater->initialize();
     logger.info("AppContext", QStringLiteral("[DIAG] 更新服务初始化后"));
 
     // L-16: 错误处理中心

@@ -1,5 +1,6 @@
 #include "NavigationManager.h"
 #include "widgets/Sidebar.h"
+#include "pages/BasePage.h"
 #include "ConfigManager.h"
 #include "Logger.h"
 
@@ -71,6 +72,11 @@ QWidget* NavigationManager::ensurePage(const QString& pageId)
     }
     if (!entry.page)
         return nullptr;
+
+    // 接通页面内部导航信号（如设置页跳转安全规则/快捷键设置）
+    if (auto* basePage = qobject_cast<BasePage*>(entry.page)) {
+        connect(basePage, &BasePage::navigationRequested, this, &NavigationManager::navigateTo);
+    }
 
     // 添加到 QStackedWidget
     if (entry.stackIndex < 0 && m_stack) {
