@@ -1,0 +1,429 @@
+{
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.06.8",
+    "version_source": "skill-version.json",
+    "runtime_skill_dir": "c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design",
+    "recorded_at": "2026-07-24T12:20:00+08:00"
+  },
+  "project": {
+    "name": "提示词生成工具",
+    "path": "d:\\code\\Trae\\提示词生成工具\\prompt-tool",
+    "operation": "edit",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "resolvedLane": "existing_edit_add_comparison",
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      {
+        "path": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      }
+    ],
+    "contextReadScope": "lane-owned-runtime + dispatch-contract + shared-kernel",
+    "validationRunDiscipline": { "maxRuns": 2, "currentRuns": 0 },
+    "lowValueCallWatchdog": { "noProgressNextAction": "move-to-readiness" },
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "graphicStrategy": null,
+      "sourceType": null,
+      "routingReason": "Desktop software UI with no restore target, no Library, multi-feature application requiring multi-page project"
+    },
+    "replicationMode": null,
+    "sourceUrl": null,
+    "contextReadBudget": {
+      "workflowFileReadLimit": 1,
+      "largeWorkflowFilesCachedInSummary": ["workflows/create-project-complex.md"],
+      "restoreInputsCached": [],
+      "subAgentReadsFullSummary": false
+    },
+    "readBudgetLedger": [
+      {
+        "file": "workflows/create-project-complex.md",
+        "readCount": 1,
+        "limit": 1,
+        "reason": "initial route-locked workflow read",
+        "exceeded": false
+      }
+    ],
+    "dispatchPreflightManifest": [],
+    "cssPreflightEvidence": {
+      "applies": true,
+      "status": "passed",
+      "command": "node c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design\\script\\fill-html-head.mjs d:\\code\\Trae\\提示词生成工具\\prompt-tool\\colors_and_type.css d:\\code\\Trae\\提示词生成工具\\prompt-tool\\.preflight\\preflight.html --title=\"Preflight\" --lang=zh-CN --prefix=pgt",
+      "brandPrefix": "pgt",
+      "checks": {
+        "themeVars": "present",
+        "semanticTokenFallback": "present",
+        "themeInline": "present",
+        "tailwindCdn": "present",
+        "htmlClass": "present",
+        "semanticMappings": "resolved"
+      },
+      "retryCount": 0,
+      "blockingReason": null
+    },
+    "styleDefinitionBrief": "AI提示词生成工具桌面软件，深色科技风，靛蓝主色调，Inter+JetBrains Mono字体，专业开发者工具质感，密集信息布局",
+    "designRead": "desktop app / AI developers and prompt engineers / professional tech / dense / generic SaaS card-wall",
+    "designDials": {
+      "layoutVariance": 3,
+      "motionIntensity": 2,
+      "visualDensity": 4
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": {
+        "primaryColorRole": "indigo (#818cf8 dark / #6366f1 light) used for active nav, primary CTA, selected states, focus rings",
+        "brandHuePolicy": "single indigo hue only; no secondary/accent; categories and roles use neutral tints and primary tint variations",
+        "stateColors": "semantic success/warning/error/info tokens for security check results and status indicators only"
+      },
+      "shapeSystem": "restrained radius: cards 8px, buttons 8px, inputs 8px, pills/tags 4px or full; no rounded-2xl/3xl",
+      "typographySystem": "Inter for UI text, JetBrains Mono for code/prompt content; title scale 1.875rem→1rem, body 0.875rem, small 0.75rem, mono 0.8125rem",
+      "spacingSystem": "4px base grid; sidebar width 240px; content padding 24px; card padding 16-20px; gap 12-16px",
+      "componentLanguage": "border-led surfaces with subtle elevation; dense data tables; code editor panels; tag/pill labels; icon+text nav items; mono-font prompt blocks",
+      "surfaceAndDepth": "dark surfaces layered: bg #0a0a0f < card #14141c < popover #1a1a26; borders #27272a; no static shadows >0.05 alpha; floating layers (dropdowns/modals) may use deeper elevation",
+      "imageryAndIconography": "Lucide icons throughout; no emoji as functional icons; icon size 16-20px for nav, 14-16px for inline; no decorative imagery",
+      "interactionTone": "refined and responsive; hover states lighten surface; active states use primary tint; no heavy animations; transitions 150-200ms"
+    },
+    "sharedProjectShellContract": {
+      "navigationShell": "left sidebar 240px with 4 nav items (主工作台/提示词管理/安全检查/设置), each with Lucide icon + label; top bar 56px with page title, global search, LLM status indicator, user avatar; main content area fills remaining space",
+      "primaryColorSystem": "single indigo hue; active nav item uses primary background tint + primary-foreground text; no secondary/accent",
+      "typographySystem": "Inter sans-serif for UI; JetBrains Mono for code/prompt blocks; h1 1.5rem/600, h2 1.25rem/600, h3 1rem/600, body 0.875rem/400, small 0.75rem",
+      "radiusScale": "cards/buttons/inputs 8px; tags/pills 4px; radius max 12px",
+      "surfaceDepthModel": "dark layering: bg < card < popover; border-led, static shadow alpha <=0.05; floating layers may use deeper elevation",
+      "ctaStyle": "primary CTA: bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium; secondary: border border-border bg-transparent; icon+text pattern",
+      "alignmentRules": "sidebar items left-aligned with icon+label; top bar items spread between title and right actions; content area left-aligned grid/flex with 16px gaps"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": ["page-workspace", "page-management", "page-security", "page-settings"],
+        "output": "partials/project-shell.html",
+        "sharedRegions": ["left sidebar navigation", "top bar with app title and status", "main content area wrapper"],
+        "privateRegions": [],
+        "mutableSlots": ["activeNavItem", "pageTitle"],
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-workspace",
+            "kind": "page-leaf",
+            "pageIds": ["page-workspace"],
+            "output": "pages/workspace.html",
+            "sharedRegions": [],
+            "privateRegions": ["main workspace content: role selector, multi-modal type selector, prompt editor, preview panel, reasoning panel, quick security check bar"],
+            "mutableSlots": ["activeNavItem=workspace", "pageTitle=主工作台"],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-management",
+            "kind": "page-leaf",
+            "pageIds": ["page-management"],
+            "output": "pages/management.html",
+            "sharedRegions": [],
+            "privateRegions": ["prompt management content: preset library, notes with classification, format templates, search and filter"],
+            "mutableSlots": ["activeNavItem=management", "pageTitle=提示词管理"],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-security",
+            "kind": "page-leaf",
+            "pageIds": ["page-security"],
+            "output": "pages/security.html",
+            "sharedRegions": [],
+            "privateRegions": ["security check content: one-click check results, security issues, prompt defects, incompleteness analysis, fix suggestions"],
+            "mutableSlots": ["activeNavItem=security", "pageTitle=安全检查"],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-settings",
+            "kind": "page-leaf",
+            "pageIds": ["page-settings"],
+            "output": "pages/settings.html",
+            "sharedRegions": [],
+            "privateRegions": ["settings content: LLM API configuration, role management, app preferences, format preset management"],
+            "mutableSlots": ["activeNavItem=settings", "pageTitle=设置"],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "libraryIdentity": null,
+    "libraryPath": null,
+    "cssFilePath": "d:\\code\\Trae\\提示词生成工具\\prompt-tool\\colors_and_type.css",
+    "brandPrefix": "pgt",
+    "themeMode": "dark",
+    "designDecisionSummary": "Dark tech aesthetic with indigo primary, neutral gray surfaces, mono-font code blocks, dense information layout suitable for AI prompt engineering tool",
+    "componentContractKind": null,
+    "forbiddenInventedComponents": [],
+    "allowedComponents": [],
+    "styleConstraints": {
+      "radiusMax": 12,
+      "spacingBase": 4,
+      "fontSizeBody": 14,
+      "fontSizeMin": 12,
+      "controlHeightDefault": 36,
+      "controlHeightLarge": 40
+    },
+    "productContext": {
+      "kitType": null,
+      "productType": "desktop AI prompt generation tool"
+    },
+    "actualTokenNameReference": []
+  },
+  "pages": [
+    {
+      "nodeId": "page-workspace",
+      "slug": "workspace",
+      "title": "主工作台",
+      "htmlSrc": "pages/workspace.html",
+      "pageIndex": 1,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "businessScenario": "Core prompt generation workspace with LLM integration, role switching, multi-modal type selection, live preview, and reasoning panel",
+      "visualNorthStar": "A dense three-column workspace that feels like a professional IDE for prompt engineering — role and type selectors on the left, prompt editor with LLM controls in the center, live preview on the right, with a quick security check bar at the top",
+      "compositionPattern": "Three-column workbench: left config panel (240px) + center editor (flex) + right preview (360px), with a top action bar for quick security check and format presets",
+      "continuityAnchors": ["sidebar navigation shell", "top bar with page title", "dark card surfaces with border-led depth", "primary indigo accent for active/selected states", "mono-font for prompt content"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["dense three-column layout may overflow", "prompt editor needs mono font and proper scroll", "preview panel must show realistic prompt output"],
+      "generationNodeId": "gen-page-workspace",
+      "generationPath": ["gen-project-shell", "gen-page-workspace"],
+      "inheritedFragments": ["partials/project-shell.html"],
+      "privateRegions": ["main workspace content: role selector, multi-modal type selector, prompt editor, preview panel, reasoning panel, quick security check bar"],
+      "mutableSlots": ["activeNavItem=workspace", "pageTitle=主工作台"]
+    },
+    {
+      "nodeId": "page-management",
+      "slug": "management",
+      "title": "提示词管理",
+      "htmlSrc": "pages/management.html",
+      "pageIndex": 2,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "viewportMode": "app-shell",
+      "businessScenario": "Prompt management with preset library, notes classification, format templates, and search/filter capabilities",
+      "visualNorthStar": "A well-organized library view with category sidebar, searchable prompt cards grid, and a notes section with classification tags — feels like a Notion-style knowledge base for prompts",
+      "compositionPattern": "Two-column management layout: left category/filter sidebar (220px) + right content area with tabbed sections (presets grid / notes list / format templates)",
+      "continuityAnchors": ["sidebar navigation shell", "top bar with page title", "dark card surfaces with border-led depth", "primary indigo accent for active/selected states", "tag/pill labels for categories"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["card grid may have inconsistent heights", "category tags need proper wrapping", "tab switching between presets/notes/templates"],
+      "generationNodeId": "gen-page-management",
+      "generationPath": ["gen-project-shell", "gen-page-management"],
+      "inheritedFragments": ["partials/project-shell.html"],
+      "privateRegions": ["prompt management content: preset library, notes with classification, format templates, search and filter"],
+      "mutableSlots": ["activeNavItem=management", "pageTitle=提示词管理"]
+    },
+    {
+      "nodeId": "page-security",
+      "slug": "security",
+      "title": "安全检查",
+      "htmlSrc": "pages/security.html",
+      "pageIndex": 3,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "viewportMode": "app-shell",
+      "businessScenario": "One-click comprehensive security check showing security issues, prompt defects, incompleteness analysis, and fix suggestions with reasoning",
+      "visualNorthStar": "A security audit dashboard with a prominent one-click check button, summary score cards, and detailed issue lists with severity badges and fix suggestions — feels like a code linter results page",
+      "compositionPattern": "Stacked report layout: top summary bar with check button + score cards, then three issue panels (security/defects/incompleteness) with severity badges and expandable fix suggestions",
+      "continuityAnchors": ["sidebar navigation shell", "top bar with page title", "dark card surfaces with border-led depth", "semantic state colors for severity (success/warning/error/info)", "mono-font for prompt snippets in issues"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["severity badges need distinct state colors", "issue lists need proper scroll", "fix suggestions need code block formatting"],
+      "generationNodeId": "gen-page-security",
+      "generationPath": ["gen-project-shell", "gen-page-security"],
+      "inheritedFragments": ["partials/project-shell.html"],
+      "privateRegions": ["security check content: one-click check results, security issues, prompt defects, incompleteness analysis, fix suggestions"],
+      "mutableSlots": ["activeNavItem=security", "pageTitle=安全检查"]
+    },
+    {
+      "nodeId": "page-settings",
+      "slug": "settings",
+      "title": "设置",
+      "htmlSrc": "pages/settings.html",
+      "pageIndex": 4,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "task-driven",
+      "viewportMode": "app-shell",
+      "businessScenario": "Application settings with LLM API configuration, role/persona management, app preferences, and format preset management",
+      "visualNorthStar": "A clean settings page with sectioned configuration forms — LLM API keys and model selection, role definitions, theme/language preferences, and format preset editor — feels like VS Code settings page",
+      "compositionPattern": "Single-column settings layout with sectioned cards: LLM configuration section, role management section, preferences section, format presets section; left sub-navigation for quick jump",
+      "continuityAnchors": ["sidebar navigation shell", "top bar with page title", "dark card surfaces with border-led depth", "primary indigo accent for active/selected states", "form inputs with consistent height and border styling"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["form inputs need consistent styling", "API key fields need masked display", "role management needs add/edit/delete UI"],
+      "generationNodeId": "gen-page-settings",
+      "generationPath": ["gen-project-shell", "gen-page-settings"],
+      "inheritedFragments": ["partials/project-shell.html"],
+      "privateRegions": ["settings content: LLM API configuration, role management, app preferences, format preset management"],
+      "mutableSlots": ["activeNavItem=settings", "pageTitle=设置"]
+    }
+  ],
+  "assets": [],
+  "wiringPlan": [
+    {
+      "sourceNodeId": "page-workspace",
+      "domId": "quick-security-check",
+      "targetPageId": "page-security"
+    }
+  ],
+  "hiddenInteractionPlan": [
+    {
+      "sourceNodeId": "page-workspace",
+      "domId": "nav-management",
+      "targetPageId": "page-management",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-workspace",
+      "domId": "nav-security",
+      "targetPageId": "page-security",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-workspace",
+      "domId": "nav-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-management",
+      "domId": "nav-workspace",
+      "targetPageId": "page-workspace",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-management",
+      "domId": "nav-security",
+      "targetPageId": "page-security",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-management",
+      "domId": "nav-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-security",
+      "domId": "nav-workspace",
+      "targetPageId": "page-workspace",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-security",
+      "domId": "nav-management",
+      "targetPageId": "page-management",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-security",
+      "domId": "nav-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "nav-workspace",
+      "targetPageId": "page-workspace",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "nav-management",
+      "targetPageId": "page-management",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "nav-security",
+      "targetPageId": "page-security",
+      "hideEdge": true,
+      "reason": "global sidebar navigation"
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提示词测试场</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="critical-layout">
+      /* Three-region split layout — responsive-safe fallback CSS
+         ensures layout stability without Tailwind runtime. */
+      .pgt-app-root { display: flex; height: 100vh; overflow: hidden; min-height: 0; }
+      .pgt-app-main { flex: 1 1 0%; display: flex; flex-direction: column; overflow: hidden; min-width: 0; min-height: 0; }
+      .pgt-playground-shell { flex: 1 1 0%; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+      .pgt-pg-toolbar { height: 3rem; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; }
+      .pgt-pg-split { flex: 1 1 0%; display: flex; min-height: 0; overflow: hidden; }
+      .pgt-pg-panel { flex: 1 1 0%; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+      .pgt-pg-panel-header { height: 2.5rem; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; }
+      .pgt-pg-panel-body { flex: 1 1 0%; overflow: auto; min-height: 0; }
+      .pgt-pg-stats { height: 3.5rem; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; }
+      /* Prevent content collapse under narrow widths */
+      .pgt-pg-panel-left { min-width: 280px; }
+      .pgt-pg-panel-right { min-width: 280px; }
+      /* Code block styling fallback */
+      .pgt-code-block { font-family: var(--pgt-font-mono); font-size: 0.75rem; background-color: var(--pgt-muted); opacity: 1; border: 1px solid var(--pgt-border); border-radius: var(--pgt-radius-small); padding: 0.5rem; white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground pgt-app-root" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0 pgt-app-main">
+
+        <!-- Top bar -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <h1 class="text-base font-semibold" data-slot="pageTitle">提示词测试场</h1>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 overflow-hidden min-h-0 pgt-playground-shell" data-slot="pageContent" data-scroll-region="primary">
+
+          <!-- ===== 1. Top Toolbar ===== -->
+          <div class="h-12 border-b border-border flex items-center justify-between px-4 pgt-pg-toolbar">
+            <!-- Left: Back button -->
+            <button type="button" data-dom-id="playground-back" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>返回工作台</span>
+            </button>
+            <!-- Center: Model selector -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-border bg-card text-sm cursor-pointer hover:border-primary/50 transition-colors">
+              <i data-lucide="cpu" class="w-4 h-4 text-muted-foreground"></i>
+              <span>GPT-4 Turbo</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-muted-foreground"></i>
+            </div>
+            <!-- Right: Parameter badges + Run -->
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded border border-border bg-card">
+                <span class="text-muted-foreground">Temperature</span> 0.7
+              </span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded border border-border bg-card">
+                <span class="text-muted-foreground">Max Tokens</span> 4096
+              </span>
+              <button type="button" data-dom-id="playground-run" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>运行</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== 2. Main Split Area ===== -->
+          <div class="flex-1 flex min-h-0 pgt-pg-split">
+
+            <!-- ===== Left Panel: Prompt Input ===== -->
+            <div class="flex-1 flex flex-col border-r border-border pgt-pg-panel pgt-pg-panel-left">
+              <!-- Header -->
+              <div class="h-10 border-b border-border px-4 flex items-center justify-between pgt-pg-panel-header">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="message-square" class="w-4 h-4 text-muted-foreground"></i>
+                  <span class="text-sm font-medium">提示词输入</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-dom-id="playground-clear" aria-label="清空输入" class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-error transition-colors rounded">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-dom-id="playground-load-prompt" aria-label="加载提示词" class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors rounded">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- Input area -->
+              <div class="flex-1 p-4 overflow-auto flex flex-col pgt-pg-panel-body">
+                <div class="rounded-md border border-border bg-muted/30 p-4 font-mono text-sm min-h-[200px] flex-1 whitespace-pre-wrap leading-relaxed" contenteditable="false"># 角色定义
+你是一位资深代码审查专家，拥有10年以上的安全审计经验。
+
+# 任务描述
+对给定的代码片段进行全面审查，重点关注以下维度：
+1. 安全漏洞 — SQL注入、XSS、CSRF等常见安全风险
+2. 性能问题 — 时间复杂度、内存泄漏、数据库查询优化
+3. 代码规范 — 命名规范、注释完整性、代码结构
+
+# 约束条件
+- 输出语言：中文
+- 每个问题需提供具体代码位置和修复建议
+- 严重程度分为：严重 / 警告 / 建议
+
+# 测试输入
+```python
+def get_user(user_id):
+    query = f"SELECT * FROM users WHERE id = {user_id}"
+    return db.execute(query)
+```</div>
+              </div>
+              <!-- Variable input section -->
+              <div class="border-t border-border p-3 space-y-2 flex-shrink-0">
+                <div class="text-xs text-muted-foreground uppercase">变量填充</div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs bg-muted px-2 py-1 rounded flex-shrink-0">language</span>
+                  <input type="text" value="Python" class="flex-1 h-8 text-sm border border-input bg-muted rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-ring min-w-0" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs bg-muted px-2 py-1 rounded flex-shrink-0">context</span>
+                  <input type="text" value="Web应用" class="flex-1 h-8 text-sm border border-input bg-muted rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-ring min-w-0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== Right Panel: LLM Response ===== -->
+            <div class="flex-1 flex flex-col pgt-pg-panel pgt-pg-panel-right">
+              <!-- Header -->
+              <div class="h-10 border-b border-border px-4 flex items-center justify-between pgt-pg-panel-header">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="bot" class="w-4 h-4 text-primary"></i>
+                  <span class="text-sm font-medium">AI 响应</span>
+                  <span class="inline-flex items-center gap-1 ml-1">
+                    <span class="w-2 h-2 rounded-full" style="background-color: var(--state-success);"></span>
+                    <span class="text-xs text-muted-foreground">已就绪</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-dom-id="playground-copy-response" aria-label="复制响应" class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors rounded">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-dom-id="playground-save-result" aria-label="保存结果" class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors rounded">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- Response area -->
+              <div class="flex-1 p-4 overflow-auto pgt-pg-panel-body">
+                <div class="text-sm leading-relaxed space-y-3">
+                  <!-- Title -->
+                  <div class="text-sm font-semibold">## 审查报告</div>
+
+                  <!-- 严重 -->
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs px-1.5 py-0.5 rounded font-medium" style="color: var(--state-error); background-color: color-mix(in srgb, var(--state-error) 14%, transparent);">严重</span>
+                      <span class="text-xs text-muted-foreground">### 严重</span>
+                    </div>
+                    <p class="font-medium text-foreground">**SQL 注入漏洞**</p>
+                    <p class="text-muted-foreground">第 2 行的 <code class="font-mono text-xs px-1 py-0.5 rounded bg-muted">f"SELECT * FROM users WHERE id = {user_id}"</code> 使用字符串拼接构建 SQL 查询，攻击者可通过 <code class="font-mono text-xs px-1 py-0.5 rounded bg-muted">user_id</code> 参数注入恶意 SQL 语句。</p>
+                    <div class="space-y-1">
+                      <p class="text-xs text-muted-foreground"><span class="font-medium text-foreground">修复建议：</span>使用参数化查询替代字符串拼接</p>
+                      <pre class="pgt-code-block">def get_user_by_id(user_id):
+    query = "SELECT * FROM users WHERE id = ?"
+    return db.execute(query, (user_id,))</pre>
+                    </div>
+                  </div>
+
+                  <!-- 警告 -->
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs px-1.5 py-0.5 rounded font-medium" style="color: var(--state-warning); background-color: color-mix(in srgb, var(--state-warning) 14%, transparent);">警告</span>
+                      <span class="text-xs text-muted-foreground">### 警告</span>
+                    </div>
+                    <p class="font-medium text-foreground">**异常处理缺失**</p>
+                    <p class="text-muted-foreground">数据库查询未包含 try-except 错误处理，可能导致未捕获异常。</p>
+                    <div class="space-y-1">
+                      <p class="text-xs text-muted-foreground"><span class="font-medium text-foreground">修复建议：</span>添加异常捕获并记录日志</p>
+                      <pre class="pgt-code-block">try:
+    return db.execute(query, (user_id,))
+except DatabaseError as e:
+    logger.error(f"查询失败: {e}")
+    return None</pre>
+                    </div>
+                  </div>
+
+                  <!-- 建议 -->
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs px-1.5 py-0.5 rounded font-medium" style="color: var(--state-info); background-color: color-mix(in srgb, var(--state-info) 14%, transparent);">建议</span>
+                      <span class="text-xs text-muted-foreground">### 建议</span>
+                    </div>
+                    <p class="font-medium text-foreground">**函数命名规范**</p>
+                    <p class="text-muted-foreground">建议使用更描述性的函数名如 <code class="font-mono text-xs px-1 py-0.5 rounded bg-muted">get_user_by_id</code>，明确表达查询依据，提升代码可读性。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ===== 3. Bottom Stats Bar ===== -->
+          <div class="h-14 border-t border-border flex items-center justify-between px-4 pgt-pg-stats">
+            <!-- Left: stat items -->
+            <div class="flex items-center gap-6">
+              <!-- 输入 Token -->
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                <span class="text-xs text-muted-foreground">输入 Token</span>
+                <span class="font-mono text-sm">847</span>
+              </div>
+              <!-- 输出 Token -->
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="arrow-left-circle" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                <span class="text-xs text-muted-foreground">输出 Token</span>
+                <span class="font-mono text-sm">1,203</span>
+              </div>
+              <!-- 总 Token -->
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                <span class="text-xs text-muted-foreground">总 Token</span>
+                <span class="font-mono text-sm font-semibold text-primary">2,050</span>
+              </div>
+              <!-- 耗时 -->
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                <span class="text-xs text-muted-foreground">耗时</span>
+                <span class="font-mono text-sm">3.2s</span>
+              </div>
+            </div>
+            <!-- Right: action buttons -->
+            <div class="flex items-center gap-2">
+              <button type="button" data-dom-id="playground-add-note" class="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-md hover:bg-muted transition-colors">
+                <i data-lucide="bookmark" class="w-4 h-4"></i>
+                <span>保存为笔记</span>
+              </button>
+              <button type="button" data-dom-id="playground-security" class="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-md hover:bg-muted transition-colors">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>安全检查</span>
+              </button>
+            </div>
+          </div>
+
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

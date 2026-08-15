@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>版本历史</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+       justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="critical-layout">
+      /* Timeline layout stability — prevent rail/dot/line collapse */
+      .timeline-entry { display: flex; align-items: stretch; min-height: 0; }
+      .timeline-rail { width: 2rem; flex: 0 0 2rem; display: flex; flex-direction: column; align-items: center; }
+      .timeline-dot { width: 0.75rem; height: 0.75rem; border-radius: 9999px; flex: 0 0 0.75rem; }
+      .timeline-line { width: 0.125rem; flex: 1 1 auto; background-color: var(--pgt-border); min-height: 0.75rem; }
+      .timeline-content { flex: 1 1 0%; min-width: 0; }
+      .diff-line { display: block; min-height: 1.25rem; }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+        <!-- Top bar (56px) -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <h1 class="text-base font-semibold" data-slot="pageTitle">版本历史</h1>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 overflow-y-auto min-h-0" data-slot="pageContent" data-scroll-region="primary">
+          <div class="p-6 space-y-4">
+
+            <!-- ===== 1. Top bar card ===== -->
+            <div class="rounded-md border border-border bg-card p-4 flex items-center gap-3">
+              <!-- Icon -->
+              <div class="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="history" class="w-5 h-5 text-primary"></i>
+              </div>
+              <!-- Title block -->
+              <div class="flex-1 min-w-0">
+                <div class="text-base font-semibold">版本历史</div>
+                <div class="text-sm text-muted-foreground">代码安全审查专家 · 共 8 个版本</div>
+              </div>
+              <!-- Actions -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" data-dom-id="version-back" class="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-md hover:bg-muted transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>返回详情</span>
+                </button>
+                <button type="button" data-dom-id="version-compare" class="flex items-center gap-1.5 bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:opacity-90 transition-opacity">
+                  <i data-lucide="git-compare" class="w-4 h-4"></i>
+                  <span>对比版本</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== 2. Diff comparison panel (hidden by default) ===== -->
+            <div id="diff-panel" class="rounded-md border border-border bg-card overflow-hidden" style="display:none;">
+              <!-- Header -->
+              <div class="h-10 border-b border-border px-4 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="git-compare" class="w-4 h-4 text-primary"></i>
+                  <span class="text-sm font-medium">版本对比</span>
+                </div>
+                <button type="button" aria-label="关闭对比" class="w-7 h-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <!-- Body -->
+              <div class="flex min-h-0">
+                <!-- Left version (v7) -->
+                <div class="flex-1 border-r border-border p-4 min-w-0">
+                  <div class="text-xs text-muted-foreground font-mono">v7 · 2026-07-22 16:30</div>
+                  <div class="font-mono text-xs bg-muted/30 border border-border rounded p-3 whitespace-pre-wrap mt-2 leading-6">
+<span class="diff-line"># 角色定义</span>
+<span class="diff-line">你是一位资深代码审查专家。</span>
+<span class="diff-line">&nbsp;</span>
+<span class="diff-line"># 任务描述</span>
+<span class="diff-line">审查代码的安全漏洞和性能问题。</span>
+                  </div>
+                </div>
+                <!-- Right version (v8 current) -->
+                <div class="flex-1 p-4 min-w-0">
+                  <div class="text-xs text-muted-foreground font-mono">v8 (当前) · 2026-07-24 09:15</div>
+                  <div class="font-mono text-xs border border-border rounded p-3 whitespace-pre-wrap mt-2 leading-6">
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">你是一位资深代码审查专家，拥有10年以上的安全审计经验。</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">&nbsp;</span>
+<span class="diff-line px-2 -mx-1"># 任务描述</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-error) 10%, transparent);">审查代码的安全漏洞和性能问题。</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">对给定的代码片段进行全面审查，重点关注以下维度：</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">1. 安全漏洞 — SQL注入、XSS、CSRF等</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">2. 性能问题 — 时间复杂度、内存泄漏</span>
+<span class="diff-line px-2 -mx-1 rounded-sm" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent);">3. 代码规范 — 命名规范、注释完整性</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 3. Version timeline ===== -->
+            <div class="rounded-md border border-border bg-card overflow-hidden">
+              <!-- Header -->
+              <div class="h-10 border-b border-border px-4 flex items-center gap-2 flex-shrink-0">
+                <i data-lucide="git-branch" class="w-4 h-4 text-primary"></i>
+                <span class="text-sm font-semibold">版本时间线</span>
+                <div class="ml-auto flex items-center gap-1">
+                  <button type="button" class="text-xs px-2 py-0.5 rounded bg-primary/10 text-primary">全部</button>
+                  <button type="button" class="text-xs px-2 py-0.5 rounded text-muted-foreground hover:text-foreground transition-colors">今天</button>
+                  <button type="button" class="text-xs px-2 py-0.5 rounded text-muted-foreground hover:text-foreground transition-colors">本周</button>
+                  <button type="button" class="text-xs px-2 py-0.5 rounded text-muted-foreground hover:text-foreground transition-colors">本月</button>
+                </div>
+              </div>
+              <!-- Body -->
+              <div class="p-4">
+
+                <!-- v8 (current) -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-primary ring-2 ring-primary/20"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-primary/10 text-primary">v8</span>
+                      <span class="text-xs px-1.5 py-0.5 rounded bg-success/10 text-success" style="background-color: color-mix(in srgb, var(--state-success) 10%, transparent); color: var(--state-success);">当前版本</span>
+                      <span class="text-sm font-medium">添加安全漏洞类型枚举和输出格式约束</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-24 09:15</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">扩展安全风险描述覆盖 OWASP Top 10，明确输出长度限制</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 1,247</span>
+                      <span class="text-xs font-mono">变更 <span class="text-success" style="color: var(--state-success);">+234</span> / <span class="text-error" style="color: var(--state-error);">-89</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-primary hover:underline">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>已是最 new</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v7 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v7</span>
+                      <span class="text-sm font-medium">优化角色定义，添加经验年限</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-22 16:30</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">角色定义从'资深审查专家'细化为'10年以上安全审计经验'</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 1,102</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+45</span> / <span style="color: var(--state-error);">-12</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors" style="--tw-text-opacity:1;">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v6 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v6</span>
+                      <span class="text-sm font-medium">添加 Few-shot 示例</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-20 11:00</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">增加 2 个代码审查示例提升输出一致性</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 1,069</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+156</span> / <span style="color: var(--state-error);">-0</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v5 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v5</span>
+                      <span class="text-sm font-medium">调整约束条件优先级</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-18 14:20</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">将输出语言约束提前，确保中文输出优先级</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 913</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+12</span> / <span style="color: var(--state-error);">-8</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v4 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v4</span>
+                      <span class="text-sm font-medium">修复变量占位符语法</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-16 10:30</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">将 {{user_input}} 改为 {{code}} 更符合语义</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 909</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+3</span> / <span style="color: var(--state-error);">-3</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v3 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v3</span>
+                      <span class="text-sm font-medium">添加代码规范审查维度</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-15 16:45</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">新增命名规范、注释完整性、代码结构审查项</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 906</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+78</span> / <span style="color: var(--state-error);">-15</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v2 -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                    <div class="timeline-line"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v2</span>
+                      <span class="text-sm font-medium">完善任务描述</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-15 14:30</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">明确三个审查维度的具体内容</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 843</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+67</span> / <span style="color: var(--state-error);">-20</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- v1 (last — no trailing line) -->
+                <div class="timeline-entry">
+                  <div class="timeline-rail">
+                    <div class="timeline-dot bg-muted border border-border"></div>
+                  </div>
+                  <div class="timeline-content pb-4">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono px-1.5 py-0.5 rounded border border-border text-muted-foreground">v1</span>
+                      <span class="text-sm font-medium">初始版本</span>
+                      <span class="text-xs text-muted-foreground ml-auto font-mono">2026-07-15 14:00</span>
+                    </div>
+                    <div class="text-xs text-muted-foreground mt-1">创建代码安全审查提示词</div>
+                    <div class="flex items-center gap-3 mt-2">
+                      <span class="text-xs text-muted-foreground font-mono">字符数 796</span>
+                      <span class="text-xs font-mono">变更 <span style="color: var(--state-success);">+796</span> / <span style="color: var(--state-error);">-0</span></span>
+                      <span class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <i data-lucide="user" class="w-2.5 h-2.5 text-primary"></i>
+                        </span>
+                        用户
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="eye" class="w-3 h-3"></i><span>查看</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="git-compare" class="w-3 h-3"></i><span>对比</span>
+                      </button>
+                      <button type="button" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-warning transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i><span>回滚</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

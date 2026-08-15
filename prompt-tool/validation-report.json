@@ -1,0 +1,243 @@
+{
+  "success": true,
+  "outcome": "passed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.06.8",
+    "version_source": "unknown",
+    "runtime_skill_dir": "c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design",
+    "recorded_at": null,
+    "expected_version": "2026.07.22.00.00.00",
+    "status": "mismatch",
+    "read_status": "ok"
+  },
+  "operatingMode": "free-explore",
+  "renderBlockingErrorCount": 0,
+  "softWarningCount": 15,
+  "renderBlockingErrors": [],
+  "errorSignatures": [],
+  "softWarnings": [
+    "[html-head-style] export-center.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] help.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] history.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] playground.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] version-history.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] workflow.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[html-quality] export-center.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] history.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] knowledge-base.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] model-hub.html: Tailwind named color utilities are forbidden (bg-emerald-500, text-emerald-400, border-emerald-500, text-emerald-300, bg-orange-500, text-orange-400, border-orange-500, text-orange-300). Use brand CSS variables instead.",
+    "[html-quality] model-hub.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] prompt-library.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] tags.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] variables.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference."
+  ],
+  "repairPlanHints": [
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "export-center.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "history.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "knowledge-base.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "model-hub.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "prompt-library.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "tags.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "variables.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    }
+  ],
+  "repairActionTable": [],
+  "errorCount": 0,
+  "warningCount": 15,
+  "errors": [],
+  "warnings": [
+    "[html-head-style] export-center.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] help.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] history.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] playground.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] version-history.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[html-head-style] workflow.html: found 1 custom <style> block(s) in <head>. The <head> is owned by apply-html-head-contract.mjs; move custom styles before </body> or re-run apply-html-head-contract.mjs <css-path> <html-file> --replace-head to relocate them.",
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[html-quality] export-center.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] history.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] knowledge-base.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] model-hub.html: Tailwind named color utilities are forbidden (bg-emerald-500, text-emerald-400, border-emerald-500, text-emerald-300, bg-orange-500, text-orange-400, border-orange-500, text-orange-300). Use brand CSS variables instead.",
+    "[html-quality] model-hub.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] prompt-library.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] tags.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] variables.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference."
+  ],
+  "validationRunDisciplineStatus": {
+    "declared": true,
+    "restoreMode": false,
+    "maxFullValidationRuns": null,
+    "validationHistoryCount": 0,
+    "repairLedgerCount": 0,
+    "softWarningsTriggerRepair": null,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "finish-readiness",
+    "command": "node \"c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs\" \"d:\\code\\Trae\\提示词生成工具\\prompt-tool\" --check=all",
+    "fullValidationAllowed": false,
+    "reason": "workspace validation passed; run complete finish readiness before final delivery"
+  },
+  "repairBatch": [],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": true,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.07.06.8",
+      "version_source": "unknown",
+      "runtime_skill_dir": "c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design",
+      "recorded_at": null,
+      "expected_version": "2026.07.22.00.00.00",
+      "status": "mismatch",
+      "read_status": "ok"
+    },
+    "renderBlockingErrorCount": 0,
+    "softWarningCount": 15,
+    "renderBlockingErrors": [],
+    "repairActionTable": [],
+    "nextCheck": {
+      "type": "finish-readiness",
+      "command": "node \"c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design\\shared-runtime\\deterministic-tooling\\validate-finish-readiness.mjs\" \"d:\\code\\Trae\\提示词生成工具\\prompt-tool\" --check=all",
+      "fullValidationAllowed": false,
+      "reason": "workspace validation passed; run complete finish readiness before final delivery"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "prompt-tool.design": "f371409fa6dc2a9fedb3b2a14d41cec6afbc9e889d9f6547adef158bb755c32c",
+    "colors_and_type.css": "583017eb07758184cd1253546f6a8aa3d9e4422acc02e382f31369a9e6872ea9",
+    "runtime-orchestration-summary.json": "5211cc9d9905574b156f2ee2ed4c257cbc015acace028f16042efbb8b5ea109e",
+    "pages/analytics.html": "2f31b74070162c3ee729e4c6b0d4d4eab0c0f411f5bbde129abefabba9dc48b4",
+    "pages/api-logs.html": "1eb8c6a4a39a8bae9a2d3cf87629f710fed9b6950073cdd57490bef5ea692f23",
+    "pages/batch.html": "06224d150e232ce9b4970eb4194a92e8a1850ceba5aa72a3829c53f524c0343e",
+    "pages/compare.html": "0940d8ce10a77b3a13047df8765ebc47316046a3ed1fdb0004e12e7e516da6af",
+    "pages/dashboard.html": "aa64431d224c7281783801c530cd8923d60c39af55b413c7b41614db8ee16681",
+    "pages/export-center.html": "497e9595175ba780e10ee8417cc0448a2848e8688f55c0e9d3f3030bc93b6f04",
+    "pages/favorites.html": "a5c11bd6068af9430a559ec49d126bb5710bfee4a45daedc049a56de1e91bd93",
+    "pages/help.html": "509b8bc21e336eb138d30abfc160fa103c2d779af56453d1d064d3be62f95bee",
+    "pages/history.html": "ceb0c3464f16590557e005787911f37f78c10b0f6487cc49e1b46f4f77194e03",
+    "pages/knowledge-base.html": "618603329b66801bf017c5621604605b245854b195834d13382912911268c213",
+    "pages/management.html": "7daaaf65b52be634419bde6066996cf937d6c5e33ea90b09d25c3cdd7eb1c275",
+    "pages/model-hub.html": "c27c7b40bad95cabc51fd353d94278014ebd66a4e4c04866f9e9962a64bff20f",
+    "pages/notes.html": "845bebff59422c49c34b6a4f2ac4db832efbee10f7b9b60a48acdb8bec1d2e55",
+    "pages/notifications.html": "6c897d6501e256a1dea3fdfa1e28f7642f5a6dd6d3d9c8bcb3a7602aae3e4d20",
+    "pages/playground.html": "ca455fbf7f77673c36008bfdd276b4e38dded58f7c317503078709c171b2ddd0",
+    "pages/preview.html": "d7537bdefbde3ce3031fd372cc5c11b933f748819cbbe72042be26cd62bf5f51",
+    "pages/prompt-detail.html": "718f70f359d7201141e86cd9f39e62fd7cbb10e306c79a9b3ed92d8bba95f282",
+    "pages/prompt-library.html": "ebc541b51d13f24d310bfe13a528c700477d0bd84e2cbae47eacaa858a77a5a7",
+    "pages/reasoning.html": "4b948806fd056330054215533d76d0dc8234bfdbe34475f44a345a5d6c1ec6d8",
+    "pages/role-detail.html": "b6510f671d9da342f32d12c135c5d037c52c69a42962e8338ecf5d1bddf51c41",
+    "pages/search.html": "c9850fc1e7d159b13ef477e406a65c749f59539518f0371e3b06a38d790688ca",
+    "pages/security.html": "ab8c9969cdefaa1172416405a3e1ebcb4275a9a9fb51ae737bfa9134c5d72f74",
+    "pages/settings.html": "2c1b01d654b718a2c3be9a31fe7200c42cd1c5964abb777481fdb87354662f11",
+    "pages/tags.html": "f5e0a7d2743042707e24029ab6c34a462a1a2f0a542e34fdf9b713a5e81ea862",
+    "pages/templates.html": "b4ac31df67a60310b40a91f0ba77b8b14a8b40b98e06e3ceb2868e5857729bec",
+    "pages/variables.html": "2cde149f610509c775739696fddef0dd9f2ae3f3e331953c65acd7ccd61dab74",
+    "pages/version-history.html": "1fc69e5aac1beb33aeea6a8bc157632da6f071244164b4921e4a840c6f5ed750",
+    "pages/workflow.html": "e7f5a620134a8cad8beb6d2397346dca81dcdde2b061e973a86aaa81f7634f03",
+    "pages/workspace.html": "118c856bf0f6133b13ddfdae1a863ba4a6ccc1ed8c4d7bde89486a6e4828c90c"
+  },
+  "designDir": "d:\\code\\Trae\\提示词生成工具\\prompt-tool",
+  "expectedPages": null,
+  "requireInteractions": null,
+  "checkedAt": "2026-07-24T20:35:42.860Z"
+}

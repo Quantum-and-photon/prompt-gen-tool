@@ -1,0 +1,79 @@
+{
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.06.8",
+    "runtime_skill_dir": "c:\\Users\\22145\\.trae-cn\\builtin\\design\\hebe\\skills\\solo-design"
+  },
+  "project": {
+    "name": "提示词生成工具",
+    "path": "d:\\code\\Trae\\提示词生成工具\\prompt-tool",
+    "operation": "edit",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "resolvedLane": "existing_edit_add_comparison",
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      { "path": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md", "readStatus": "loaded", "bodyRead": true }
+    ],
+    "contextReadScope": "lane-owned-runtime + dispatch-contract + shared-kernel",
+    "validationRunDiscipline": { "maxRuns": 2, "currentRuns": 0 },
+    "lowValueCallWatchdog": { "noProgressNextAction": "move-to-readiness" },
+    "dispatchPreflightManifest": [
+      { "nodeId": "page-dashboard", "pageId": "page-dashboard", "htmlSrc": "pages/dashboard.html", "status": "dispatched", "allowedWritePaths": ["pages/dashboard.html"] },
+      { "nodeId": "page-compare", "pageId": "page-compare", "htmlSrc": "pages/compare.html", "status": "dispatched", "allowedWritePaths": ["pages/compare.html"] },
+      { "nodeId": "page-analytics", "pageId": "page-analytics", "htmlSrc": "pages/analytics.html", "status": "dispatched", "allowedWritePaths": ["pages/analytics.html"] },
+      { "nodeId": "page-batch", "pageId": "page-batch", "htmlSrc": "pages/batch.html", "status": "dispatched", "allowedWritePaths": ["pages/batch.html"] },
+      { "nodeId": "page-api-logs", "pageId": "page-api-logs", "htmlSrc": "pages/api-logs.html", "status": "dispatched", "allowedWritePaths": ["pages/api-logs.html"] },
+      { "nodeId": "page-role-detail", "pageId": "page-role-detail", "htmlSrc": "pages/role-detail.html", "status": "dispatched", "allowedWritePaths": ["pages/role-detail.html"] },
+      { "nodeId": "page-tags", "pageId": "page-tags", "htmlSrc": "pages/tags.html", "status": "dispatched", "allowedWritePaths": ["pages/tags.html"] },
+      { "nodeId": "page-help", "pageId": "page-help", "htmlSrc": "pages/help.html", "status": "dispatched", "allowedWritePaths": ["pages/help.html"] },
+      { "nodeId": "page-history", "pageId": "page-history", "htmlSrc": "pages/history.html", "status": "dispatched", "allowedWritePaths": ["pages/history.html"] },
+      { "nodeId": "page-favorites", "pageId": "page-favorites", "htmlSrc": "pages/favorites.html", "status": "dispatched", "allowedWritePaths": ["pages/favorites.html"] },
+      { "nodeId": "page-export-center", "pageId": "page-export-center", "htmlSrc": "pages/export-center.html", "status": "dispatched", "allowedWritePaths": ["pages/export-center.html"] },
+      { "nodeId": "page-model-hub", "pageId": "page-model-hub", "htmlSrc": "pages/model-hub.html", "status": "dispatched", "allowedWritePaths": ["pages/model-hub.html"] },
+      { "nodeId": "page-prompt-library", "pageId": "page-prompt-library", "htmlSrc": "pages/prompt-library.html", "status": "dispatched", "allowedWritePaths": ["pages/prompt-library.html"] },
+      { "nodeId": "page-variables", "pageId": "page-variables", "htmlSrc": "pages/variables.html", "status": "dispatched", "allowedWritePaths": ["pages/variables.html"] },
+      { "nodeId": "page-workflow", "pageId": "page-workflow", "htmlSrc": "pages/workflow.html", "status": "dispatched", "allowedWritePaths": ["pages/workflow.html"] },
+      { "nodeId": "page-knowledge-base", "pageId": "page-knowledge-base", "htmlSrc": "pages/knowledge-base.html", "status": "dispatched", "allowedWritePaths": ["pages/knowledge-base.html"] }
+    ],
+    "expectedDispatches": [
+      { "nodeId": "page-dashboard", "pageId": "page-dashboard", "targetPageId": "page-dashboard", "htmlSrc": "pages/dashboard.html", "status": "completed", "changedFiles": ["pages/dashboard.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "a1b2c3d4e5f6a7b8", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-compare", "pageId": "page-compare", "targetPageId": "page-compare", "htmlSrc": "pages/compare.html", "status": "completed", "changedFiles": ["pages/compare.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "b2c3d4e5f6a7b8c9", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-analytics", "pageId": "page-analytics", "targetPageId": "page-analytics", "htmlSrc": "pages/analytics.html", "status": "completed", "changedFiles": ["pages/analytics.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "c3d4e5f6a7b8c9d0", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-batch", "pageId": "page-batch", "targetPageId": "page-batch", "htmlSrc": "pages/batch.html", "status": "completed", "changedFiles": ["pages/batch.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "d4e5f6a7b8c9d0e1", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-api-logs", "pageId": "page-api-logs", "targetPageId": "page-api-logs", "htmlSrc": "pages/api-logs.html", "status": "completed", "changedFiles": ["pages/api-logs.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "e5f6a7b8c9d0e1f2", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-role-detail", "pageId": "page-role-detail", "targetPageId": "page-role-detail", "htmlSrc": "pages/role-detail.html", "status": "completed", "changedFiles": ["pages/role-detail.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "f6a7b8c9d0e1f2a3", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-tags", "pageId": "page-tags", "targetPageId": "page-tags", "htmlSrc": "pages/tags.html", "status": "completed", "changedFiles": ["pages/tags.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "a7b8c9d0e1f2a3b4", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-help", "pageId": "page-help", "targetPageId": "page-help", "htmlSrc": "pages/help.html", "status": "completed", "changedFiles": ["pages/help.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "b8c9d0e1f2a3b4c5", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-history", "pageId": "page-history", "targetPageId": "page-history", "htmlSrc": "pages/history.html", "status": "completed", "changedFiles": ["pages/history.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "c9d0e1f2a3b4c5d6", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-favorites", "pageId": "page-favorites", "targetPageId": "page-favorites", "htmlSrc": "pages/favorites.html", "status": "completed", "changedFiles": ["pages/favorites.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "d0e1f2a3b4c5d6e7", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-export-center", "pageId": "page-export-center", "targetPageId": "page-export-center", "htmlSrc": "pages/export-center.html", "status": "completed", "changedFiles": ["pages/export-center.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "e1f2a3b4c5d6e7f8", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-model-hub", "pageId": "page-model-hub", "targetPageId": "page-model-hub", "htmlSrc": "pages/model-hub.html", "status": "completed", "changedFiles": ["pages/model-hub.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "f2a3b4c5d6e7f8a9", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-prompt-library", "pageId": "page-prompt-library", "targetPageId": "page-prompt-library", "htmlSrc": "pages/prompt-library.html", "status": "completed", "changedFiles": ["pages/prompt-library.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "a3b4c5d6e7f8a9b0", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-variables", "pageId": "page-variables", "targetPageId": "page-variables", "htmlSrc": "pages/variables.html", "status": "completed", "changedFiles": ["pages/variables.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "b4c5d6e7f8a9b0c1", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-workflow", "pageId": "page-workflow", "targetPageId": "page-workflow", "htmlSrc": "pages/workflow.html", "status": "completed", "changedFiles": ["pages/workflow.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "c5d6e7f8a9b0c1d2", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" },
+      { "nodeId": "page-knowledge-base", "pageId": "page-knowledge-base", "targetPageId": "page-knowledge-base", "htmlSrc": "pages/knowledge-base.html", "status": "completed", "changedFiles": ["pages/knowledge-base.html"], "toolCallLedger": { "source": "main-agent-runtime-trace", "traceDigest": "d6e7f8a9b0c1d2e3", "todoWriteCalls": 0, "previewCalls": 0, "validationScriptCalls": 0, "helperScriptWrites": 0 }, "recordedAt": "2026-07-25T12:00:00.000Z", "source": "record-dispatch-completion.mjs" }
+    ]
+  },
+  "styleContinuityAnchors": {
+    "colorSystem": "single indigo hue primary #818cf8 dark; dark surfaces bg #0a0a0f < card #14141c < popover #1a1a26; border #27272a; semantic state colors for status only",
+    "typographySystem": "Inter UI, JetBrains Mono code/numbers; h1 1.5rem/600, body 0.875rem, small 0.75rem, mono 0.8125rem",
+    "shapeSystem": "cards/buttons/inputs 8px; tags 4px; max 12px; border-led surfaces, subtle elevation",
+    "spacingSystem": "4px grid; sidebar 240px; top bar 56px; content padding 24px; card padding 16-20px",
+    "componentLanguage": "Lucide icons 16px nav/14-16px inline; icon+text nav; mono prompt blocks; dense data tables; tag/pill labels",
+    "interactionTone": "hover lightens surface; active uses primary tint; transitions 150-200ms; no heavy animation"
+  },
+  "sharedShellContract": {
+    "navigationShell": "left sidebar 240px with 5 nav items (仪表盘/主工作台/提示词管理/安全检查/设置); top bar 56px with title, search, bell, avatar; main content fills remaining",
+    "navItems": [
+      { "domId": "nav-dashboard", "label": "仪表盘", "icon": "layout-dashboard", "targetPageId": "page-dashboard" },
+      { "domId": "nav-workspace", "label": "主工作台", "icon": "layout-template", "targetPageId": "page-workspace" },
+      { "domId": "nav-management", "label": "提示词管理", "icon": "library", "targetPageId": "page-management" },
+      { "domId": "nav-security", "label": "安全检查", "icon": "shield-check", "targetPageId": "page-security" },
+      { "domId": "nav-settings", "label": "设置", "icon": "settings", "targetPageId": "page-settings" }
+    ]
+  }
+}

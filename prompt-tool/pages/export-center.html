@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导出中心</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+      /* JSON syntax highlight */
+      .json-key { color: var(--pgt-primary-300); }
+      .json-string { color: #86efac; }
+      .json-number { color: #fbbf24; }
+      .json-bool { color: #f472b6; }
+      .json-null { color: var(--pgt-muted-foreground); }
+      .json-punct { color: var(--pgt-muted-foreground); }
+      .json-comment { color: var(--pgt-neutral-600); font-style: italic; }
+      /* pulse for in-progress status */
+      @keyframes pulse-ring {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.5); }
+        50% { box-shadow: 0 0 0 4px rgba(59,130,246,0); }
+      }
+      .pulse-blue { animation: pulse-ring 1.8s ease-in-out infinite; }
+      /* brand checkbox/radio accent */
+      .pgt-check { accent-color: var(--pgt-primary); }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-dashboard" data-nav-key="dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i>
+            <span>仪表盘</span>
+          </a>
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+        <!-- Top bar -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <div class="flex items-center gap-3">
+            <button data-dom-id="export-back" type="button" aria-label="返回管理" class="w-9 h-9 -ml-2 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <h1 class="text-base font-semibold" data-slot="pageTitle">导出中心</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 overflow-auto min-h-0" data-slot="pageContent" data-scroll-region="primary">
+          <div class="p-6 space-y-5">
+
+            <!-- ===== 0. Page title + Top stat bar ===== -->
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-semibold tracking-tight">导出中心</h2>
+                <p class="text-sm text-muted-foreground mt-1">配置导出范围、格式与选项，预览并下载提示词数据</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-dom-id="export-back" class="flex items-center gap-1.5 px-3 py-2 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>返回管理</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+              <!-- 累计导出 -->
+              <div class="rounded-md border border-border bg-card p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-md bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="download" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-muted-foreground">累计导出</div>
+                  <div class="mt-0.5 flex items-end gap-1.5">
+                    <span class="text-2xl font-mono font-semibold">47</span>
+                    <span class="text-xs text-muted-foreground mb-1">次</span>
+                  </div>
+                </div>
+                <span class="ml-auto text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>+5
+                </span>
+              </div>
+              <!-- 累计文件 -->
+              <div class="rounded-md border border-border bg-card p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-md bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-muted-foreground">累计文件</div>
+                  <div class="mt-0.5 flex items-end gap-1.5">
+                    <span class="text-2xl font-mono font-semibold">12.4</span>
+                    <span class="text-xs text-muted-foreground mb-1">GB</span>
+                  </div>
+                </div>
+                <span class="ml-auto text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>+1.8GB
+                </span>
+              </div>
+              <!-- 本月导出 -->
+              <div class="rounded-md border border-border bg-card p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-md bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-muted-foreground">本月导出</div>
+                  <div class="mt-0.5 flex items-end gap-1.5">
+                    <span class="text-2xl font-mono font-semibold">8</span>
+                    <span class="text-xs text-muted-foreground mb-1">次</span>
+                  </div>
+                </div>
+                <span class="ml-auto text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>+2
+                </span>
+              </div>
+            </div>
+
+            <!-- ===== Main split: config (w-96) + preview/history ===== -->
+            <div class="flex gap-5 items-start">
+
+              <!-- ===== Left Config (w-96) ===== -->
+              <div class="w-96 flex-shrink-0 space-y-4">
+
+                <!-- 1.1 导出范围 -->
+                <section class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="filter" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">导出范围</h3>
+                    </div>
+                    <span class="text-xs text-muted-foreground font-mono">5 / 1,284</span>
+                  </div>
+                  <div class="space-y-1.5">
+                    <!-- 全部提示词 -->
+                    <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="radio" name="export-range" class="pgt-check w-3.5 h-3.5" checked>
+                      <span class="text-sm flex-1">全部提示词</span>
+                      <span class="text-xs text-muted-foreground font-mono">1,284 条</span>
+                    </label>
+                    <!-- 按收藏夹 -->
+                    <div>
+                      <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                        <input type="radio" name="export-range" class="pgt-check w-3.5 h-3.5">
+                        <span class="text-sm flex-1">按收藏夹</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                      </label>
+                      <div class="mt-1.5 pl-6 pr-1">
+                        <select class="w-full h-8 px-2 rounded border border-input bg-muted text-sm text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                          <option>选择收藏夹...</option>
+                          <option>安全知识库 (86)</option>
+                          <option>代码片段合集 (124)</option>
+                          <option>营销文案素材 (52)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- 按标签 -->
+                    <div>
+                      <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                        <input type="radio" name="export-range" class="pgt-check w-3.5 h-3.5">
+                        <span class="text-sm flex-1">按标签</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                      </label>
+                      <div class="mt-1.5 pl-6 pr-1 flex flex-wrap gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-primary/10 text-primary border border-primary/30">
+                          软件开发 <i data-lucide="x" class="w-3 h-3"></i>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-primary/10 text-primary border border-primary/30">
+                          安全 <i data-lucide="x" class="w-3 h-3"></i>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-muted text-muted-foreground border border-border cursor-pointer hover:text-foreground">
+                          <i data-lucide="plus" class="w-3 h-3"></i>添加标签
+                        </span>
+                      </div>
+                    </div>
+                    <!-- 按时间范围 -->
+                    <div>
+                      <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                        <input type="radio" name="export-range" class="pgt-check w-3.5 h-3.5">
+                        <span class="text-sm flex-1">按时间范围</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                      </label>
+                      <div class="mt-1.5 pl-6 pr-1 grid grid-cols-2 gap-1.5">
+                        <input type="date" class="h-8 px-2 rounded border border-input bg-muted text-xs text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" value="2026-07-01">
+                        <input type="date" class="h-8 px-2 rounded border border-input bg-muted text-xs text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" value="2026-07-25">
+                      </div>
+                    </div>
+                    <!-- 自定义选择 -->
+                    <div>
+                      <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                        <input type="radio" name="export-range" class="pgt-check w-3.5 h-3.5">
+                        <span class="text-sm flex-1">自定义选择</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                      </label>
+                      <div class="mt-1.5 pl-6 pr-1 space-y-1">
+                        <label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted cursor-pointer">
+                          <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                          <span class="text-xs flex-1 truncate">代码审查提示词-标准版</span>
+                          <span class="text-[10px] text-muted-foreground font-mono">v2.1</span>
+                        </label>
+                        <label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted cursor-pointer">
+                          <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                          <span class="text-xs flex-1 truncate">SQL注入检测专家</span>
+                          <span class="text-[10px] text-muted-foreground font-mono">v1.4</span>
+                        </label>
+                        <label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted cursor-pointer">
+                          <input type="checkbox" class="pgt-check w-3.5 h-3.5">
+                          <span class="text-xs flex-1 truncate text-muted-foreground">营销文案生成器</span>
+                          <span class="text-[10px] text-muted-foreground font-mono">v3.0</span>
+                        </label>
+                        <button class="text-xs text-primary hover:underline mt-0.5 ml-2">查看全部 (1,284) →</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 1.2 导出格式 -->
+                <section class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="file-output" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">导出格式</h3>
+                    </div>
+                    <span class="text-xs text-muted-foreground">选择 1 种</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <!-- JSON -->
+                    <div data-dom-id="export-format-json" class="relative rounded-md border-2 border-primary bg-primary/5 p-3 cursor-pointer transition-colors hover:bg-primary/10">
+                      <div class="flex items-center justify-between">
+                        <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center">
+                          <i data-lucide="braces" class="w-4 h-4"></i>
+                        </div>
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i>
+                      </div>
+                      <div class="mt-2 text-sm font-medium">JSON</div>
+                      <p class="text-[11px] text-muted-foreground mt-0.5 leading-snug">结构化数据，包含元数据</p>
+                      <div class="mt-2 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                        <i data-lucide="file-size" class="w-3 h-3"></i>预估 2.3 MB
+                      </div>
+                    </div>
+                    <!-- CSV -->
+                    <div data-dom-id="export-format-csv" class="relative rounded-md border border-border bg-muted/30 p-3 cursor-pointer transition-colors hover:border-primary/50 hover:bg-primary/5">
+                      <div class="flex items-center justify-between">
+                        <div class="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center">
+                          <i data-lucide="table" class="w-4 h-4"></i>
+                        </div>
+                      </div>
+                      <div class="mt-2 text-sm font-medium">CSV</div>
+                      <p class="text-[11px] text-muted-foreground mt-0.5 leading-snug">表格格式，Excel 兼容</p>
+                      <div class="mt-2 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                        <i data-lucide="file-size" class="w-3 h-3"></i>预估 1.8 MB
+                      </div>
+                    </div>
+                    <!-- Markdown -->
+                    <div data-dom-id="export-format-md" class="relative rounded-md border border-border bg-muted/30 p-3 cursor-pointer transition-colors hover:border-primary/50 hover:bg-primary/5">
+                      <div class="flex items-center justify-between">
+                        <div class="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center">
+                          <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </div>
+                      </div>
+                      <div class="mt-2 text-sm font-medium">Markdown</div>
+                      <p class="text-[11px] text-muted-foreground mt-0.5 leading-snug">文档格式，含目录</p>
+                      <div class="mt-2 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                        <i data-lucide="file-size" class="w-3 h-3"></i>预估 3.1 MB
+                      </div>
+                    </div>
+                    <!-- PDF -->
+                    <div data-dom-id="export-format-pdf" class="relative rounded-md border border-border bg-muted/30 p-3 cursor-pointer transition-colors hover:border-primary/50 hover:bg-primary/5">
+                      <div class="flex items-center justify-between">
+                        <div class="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center">
+                          <i data-lucide="file-type" class="w-4 h-4"></i>
+                        </div>
+                      </div>
+                      <div class="mt-2 text-sm font-medium">PDF</div>
+                      <p class="text-[11px] text-muted-foreground mt-0.5 leading-snug">排版文档，含封面</p>
+                      <div class="mt-2 text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                        <i data-lucide="file-size" class="w-3 h-3"></i>预估 5.6 MB
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 1.3 导出选项 -->
+                <section class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="sliders-horizontal" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">导出选项</h3>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                      <span class="text-sm flex-1">包含生成历史</span>
+                      <span class="text-[10px] text-muted-foreground font-mono">+0.4MB</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                      <span class="text-sm flex-1">包含安全报告</span>
+                      <span class="text-[10px] text-muted-foreground font-mono">+0.2MB</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                      <span class="text-sm flex-1">包含版本信息</span>
+                      <span class="text-[10px] text-muted-foreground font-mono">+0.1MB</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="checkbox" class="pgt-check w-3.5 h-3.5">
+                      <span class="text-sm flex-1 text-muted-foreground">包含使用统计</span>
+                      <span class="text-[10px] text-muted-foreground font-mono">+0.3MB</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <input type="checkbox" class="pgt-check w-3.5 h-3.5" checked>
+                      <span class="text-sm flex-1">压缩为 ZIP</span>
+                      <span class="text-[10px] text-muted-foreground font-mono">-65%</span>
+                    </label>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-border">
+                    <label class="text-xs text-muted-foreground block mb-1.5">元数据范围</label>
+                    <select class="w-full h-8 px-2 rounded border border-input bg-muted text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+                      <option>标准</option>
+                      <option>基本</option>
+                      <option>完整</option>
+                    </select>
+                    <p class="text-[10px] text-muted-foreground mt-1.5 leading-snug">标准：包含标题、描述、标签、创建时间</p>
+                  </div>
+                </section>
+
+                <!-- 1.4 底部操作 -->
+                <section class="rounded-md border border-border bg-card p-4 sticky bottom-0">
+                  <div class="flex items-center justify-between mb-3 pb-3 border-b border-border">
+                    <div>
+                      <div class="text-xs text-muted-foreground">预估总量</div>
+                      <div class="mt-0.5 flex items-baseline gap-1.5">
+                        <span class="text-lg font-mono font-semibold text-primary">156</span>
+                        <span class="text-xs text-muted-foreground">条</span>
+                        <span class="text-muted-foreground mx-1">·</span>
+                        <span class="text-lg font-mono font-semibold text-primary">2.3</span>
+                        <span class="text-xs text-muted-foreground">MB</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-xs text-muted-foreground">格式</div>
+                      <div class="mt-0.5 text-sm font-medium">JSON · ZIP</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button data-dom-id="export-execute" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                      <i data-lucide="download" class="w-4 h-4"></i>
+                      <span>执行导出</span>
+                    </button>
+                    <button class="px-4 py-2.5 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                      取消
+                    </button>
+                  </div>
+                </section>
+
+              </div>
+
+              <!-- ===== Right: Preview + History ===== -->
+              <div class="flex-1 min-w-0 space-y-5">
+
+                <!-- 2.1 格式预览 -->
+                <section class="rounded-md border border-border bg-card overflow-hidden">
+                  <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="code-2" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">格式预览</h3>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/30">JSON</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button class="px-2 py-1 rounded text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">复制</button>
+                      <button class="px-2 py-1 rounded text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">展开</button>
+                    </div>
+                  </div>
+                  <div class="flex">
+                    <!-- line numbers -->
+                    <div class="flex-shrink-0 px-3 py-3 text-right bg-muted/40 border-r border-border select-none pgt-mono-sm">
+                      <div class="text-muted-foreground/60 leading-5">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23</div>
+                    </div>
+                    <!-- code -->
+                    <pre class="flex-1 p-3 pgt-mono-sm leading-5 overflow-x-auto no-scrollbar"><code><span class="json-punct">{</span>
+  <span class="json-key">"exportMeta"</span><span class="json-punct">: {</span>
+    <span class="json-key">"version"</span><span class="json-punct">:</span> <span class="json-string">"1.0.0"</span><span class="json-punct">,</span>
+    <span class="json-key">"generatedAt"</span><span class="json-punct">:</span> <span class="json-string">"2026-07-25T14:32:18Z"</span><span class="json-punct">,</span>
+    <span class="json-key">"totalPrompts"</span><span class="json-punct">:</span> <span class="json-number">156</span><span class="json-punct">,</span>
+    <span class="json-key">"scope"</span><span class="json-punct">:</span> <span class="json-string">"all"</span>
+  <span class="json-punct">},</span>
+  <span class="json-key">"prompts"</span><span class="json-punct">: [</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"id"</span><span class="json-punct">:</span> <span class="json-string">"prm_8f3a2c"</span><span class="json-punct">,</span>
+      <span class="json-key">"title"</span><span class="json-punct">:</span> <span class="json-string">"代码审查提示词-标准版"</span><span class="json-punct">,</span>
+      <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-string">"software"</span><span class="json-punct">,</span>
+      <span class="json-key">"role"</span><span class="json-punct">:</span> <span class="json-string">"技术专家"</span><span class="json-punct">,</span>
+      <span class="json-key">"tags"</span><span class="json-punct">: [</span><span class="json-string">"软件开发"</span><span class="json-punct">,</span> <span class="json-string">"审查"</span><span class="json-punct">],</span>
+      <span class="json-key">"content"</span><span class="json-punct">:</span> <span class="json-string">"请审查以下代码的安全性与可维护性..."</span><span class="json-punct">,</span>
+      <span class="json-key">"version"</span><span class="json-punct">:</span> <span class="json-string">"v2.1"</span><span class="json-punct">,</span>
+      <span class="json-key">"securityScore"</span><span class="json-punct">:</span> <span class="json-number">92</span><span class="json-punct">,</span>
+      <span class="json-key">"isFavorite"</span><span class="json-punct">:</span> <span class="json-bool">true</span><span class="json-punct">,</span>
+      <span class="json-key">"createdAt"</span><span class="json-punct">:</span> <span class="json-string">"2026-07-15T09:24:00Z"</span><span class="json-punct">,</span>
+      <span class="json-key">"updatedAt"</span><span class="json-punct">:</span> <span class="json-string">"2026-07-22T16:48:00Z"</span><span class="json-punct">,</span>
+      <span class="json-key">"history"</span><span class="json-punct">: [</span><span class="json-comment">/* 3 versions */</span><span class="json-punct">],</span>
+      <span class="json-key">"stats"</span><span class="json-punct">: {</span> <span class="json-key">"uses"</span><span class="json-punct">:</span> <span class="json-number">47</span><span class="json-punct">,</span> <span class="json-key">"copies"</span><span class="json-punct">:</span> <span class="json-number">18</span> <span class="json-punct">}</span>
+    <span class="json-punct">}</span>
+  <span class="json-punct">]</span>
+<span class="json-punct">}</span></code></pre>
+                  </div>
+                  <div class="px-4 py-2 border-t border-border bg-muted/30 flex items-center justify-between text-[11px] text-muted-foreground">
+                    <span class="flex items-center gap-1.5"><i data-lucide="info" class="w-3 h-3"></i>仅显示首条记录结构，完整导出包含全部 156 条</span>
+                    <span class="font-mono">23 lines · UTF-8</span>
+                  </div>
+                </section>
+
+                <!-- 2.2 导出历史 -->
+                <section class="rounded-md border border-border bg-card overflow-hidden">
+                  <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="history" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">导出历史</h3>
+                      <span class="text-xs text-muted-foreground">最近 5 条</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button class="flex items-center gap-1 px-2 py-1 rounded text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                        <i data-lucide="filter-x" class="w-3 h-3"></i>清除筛选
+                      </button>
+                      <button class="flex items-center gap-1 px-2 py-1 rounded text-xs text-primary hover:bg-primary/10 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>刷新
+                      </button>
+                    </div>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                      <thead class="bg-muted/40 text-xs text-muted-foreground">
+                        <tr class="border-b border-border">
+                          <th class="text-left font-medium px-4 py-2.5">文件名</th>
+                          <th class="text-left font-medium px-3 py-2.5">格式</th>
+                          <th class="text-right font-medium px-3 py-2.5">条数</th>
+                          <th class="text-right font-medium px-3 py-2.5">大小</th>
+                          <th class="text-center font-medium px-3 py-2.5">状态</th>
+                          <th class="text-left font-medium px-3 py-2.5">时间</th>
+                          <th class="text-center font-medium px-3 py-2.5">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-border">
+                        <!-- row 1 -->
+                        <tr class="hover:bg-muted/30 transition-colors">
+                          <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-archive" class="w-4 h-4 text-primary flex-shrink-0"></i>
+                              <span class="truncate">prompts-export-20260725.zip</span>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/30">JSON</span></td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">156</td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">2.3 MB</td>
+                          <td class="px-3 py-2.5 text-center">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium" style="background-color: color-mix(in srgb, var(--state-info) 16%, transparent); color: var(--state-info);">
+                              <span class="w-1.5 h-1.5 rounded-full bg-current pulse-blue"></span>进行中
+                            </span>
+                          </td>
+                          <td class="px-3 py-2.5 text-xs text-muted-foreground font-mono">14:32:18</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center justify-center gap-1">
+                              <button data-dom-id="export-download" aria-label="下载" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button aria-label="删除" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <!-- row 2 -->
+                        <tr class="hover:bg-muted/30 transition-colors">
+                          <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[var(--state-success)] flex-shrink-0"></i>
+                              <span class="truncate">prompts-20260720.csv</span>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--state-success)]/10 text-[var(--state-success)] border border-[var(--state-success)]/30">CSV</span></td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">284</td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">3.2 MB</td>
+                          <td class="px-3 py-2.5 text-center">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium" style="background-color: color-mix(in srgb, var(--state-success) 16%, transparent); color: var(--state-success);">
+                              <i data-lucide="check" class="w-3 h-3"></i>成功
+                            </span>
+                          </td>
+                          <td class="px-3 py-2.5 text-xs text-muted-foreground font-mono">07-20 09:15</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center justify-center gap-1">
+                              <button data-dom-id="export-download" aria-label="下载" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button aria-label="删除" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <!-- row 3 -->
+                        <tr class="hover:bg-muted/30 transition-colors">
+                          <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-text" class="w-4 h-4 text-primary flex-shrink-0"></i>
+                              <span class="truncate">prompts-doc-20260715.md</span>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/30">MD</span></td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">86</td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">1.7 MB</td>
+                          <td class="px-3 py-2.5 text-center">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium" style="background-color: color-mix(in srgb, var(--state-success) 16%, transparent); color: var(--state-success);">
+                              <i data-lucide="check" class="w-3 h-3"></i>成功
+                            </span>
+                          </td>
+                          <td class="px-3 py-2.5 text-xs text-muted-foreground font-mono">07-15 18:42</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center justify-center gap-1">
+                              <button data-dom-id="export-download" aria-label="下载" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button aria-label="删除" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <!-- row 4 -->
+                        <tr class="hover:bg-muted/30 transition-colors">
+                          <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-x-2" class="w-4 h-4 text-[var(--state-error)] flex-shrink-0"></i>
+                              <span class="truncate">prompts-pdf-20260710.pdf</span>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--state-error)]/10 text-[var(--state-error)] border border-[var(--state-error)]/30">PDF</span></td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">412</td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">—</td>
+                          <td class="px-3 py-2.5 text-center">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium" style="background-color: color-mix(in srgb, var(--state-error) 16%, transparent); color: var(--state-error);">
+                              <i data-lucide="x" class="w-3 h-3"></i>失败
+                            </span>
+                          </td>
+                          <td class="px-3 py-2.5 text-xs text-muted-foreground font-mono">07-10 11:03</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center justify-center gap-1">
+                              <button aria-label="重试" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
+                                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button aria-label="删除" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <!-- row 5 -->
+                        <tr class="hover:bg-muted/30 transition-colors">
+                          <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-archive" class="w-4 h-4 text-primary flex-shrink-0"></i>
+                              <span class="truncate">prompts-export-20260705.zip</span>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/30">JSON</span></td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">198</td>
+                          <td class="px-3 py-2.5 text-right font-mono text-xs">2.9 MB</td>
+                          <td class="px-3 py-2.5 text-center">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium" style="background-color: color-mix(in srgb, var(--state-success) 16%, transparent); color: var(--state-success);">
+                              <i data-lucide="check" class="w-3 h-3"></i>成功
+                            </span>
+                          </td>
+                          <td class="px-3 py-2.5 text-xs text-muted-foreground font-mono">07-05 08:20</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center justify-center gap-1">
+                              <button data-dom-id="export-download" aria-label="下载" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button aria-label="删除" class="w-7 h-7 rounded hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="px-4 py-2.5 border-t border-border bg-muted/30 flex items-center justify-between text-xs text-muted-foreground">
+                    <span>共 47 条记录，当前显示 5 条</span>
+                    <div class="flex items-center gap-1">
+                      <button class="px-2 py-1 rounded hover:bg-muted transition-colors">上一页</button>
+                      <span class="px-2 py-1 font-mono">1 / 10</span>
+                      <button class="px-2 py-1 rounded hover:bg-muted transition-colors">下一页</button>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+
+            </div>
+
+          </div>
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

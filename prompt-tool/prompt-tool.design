@@ -1,0 +1,2082 @@
+{
+  "data": [
+    {
+      "id": "page-workspace",
+      "title": "主工作台",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784866000000,
+      "canvasData": {
+        "x": 960,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-6ebf8517",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workspace.html",
+        "interactions": [
+          {
+            "domId": "quick-security-check",
+            "targetPageId": "page-security",
+            "transitionLabel": "一键安全检查"
+          },
+          {
+            "domId": "generate-prompt",
+            "targetPageId": "page-preview",
+            "transitionLabel": "生成提示词"
+          },
+          {
+            "domId": "open-preview",
+            "targetPageId": "page-preview",
+            "transitionLabel": "提示词预览"
+          },
+          {
+            "domId": "add-note",
+            "targetPageId": "page-notes",
+            "transitionLabel": "添加为笔记"
+          },
+          {
+            "domId": "open-reasoning",
+            "targetPageId": "page-reasoning",
+            "transitionLabel": "推理分析"
+          },
+          {
+            "domId": "open-playground",
+            "targetPageId": "page-playground",
+            "transitionLabel": "测试场"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-management",
+      "title": "提示词管理",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784866000000,
+      "canvasData": {
+        "x": 1440,
+        "y": 1075,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-c0f3b0b1",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/management.html",
+        "interactions": [
+          {
+            "domId": "open-note-editor",
+            "targetPageId": "page-notes",
+            "transitionLabel": "新建笔记"
+          },
+          {
+            "domId": "open-template-editor",
+            "targetPageId": "page-templates",
+            "transitionLabel": "新建模板"
+          },
+          {
+            "domId": "open-prompt-detail",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "提示词详情"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-security",
+      "title": "安全检查",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784866000000,
+      "canvasData": {
+        "x": 480,
+        "y": 4326,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-6d845c12",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/security.html",
+        "interactions": [
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784866000000,
+      "canvasData": {
+        "x": 480,
+        "y": 8229,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-c4abc582",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-preview",
+      "title": "提示词预览",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784886000000,
+      "canvasData": {
+        "x": 480,
+        "y": 5928,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-105b364e",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/preview.html",
+        "interactions": [
+          {
+            "domId": "preview-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回工作台"
+          },
+          {
+            "domId": "preview-security-check",
+            "targetPageId": "page-security",
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "preview-add-note",
+            "targetPageId": "page-notes",
+            "transitionLabel": "添加为笔记"
+          },
+          {
+            "domId": "preview-reasoning",
+            "targetPageId": "page-reasoning",
+            "transitionLabel": "推理分析"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-reasoning",
+      "title": "推理分析",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784886000000,
+      "canvasData": {
+        "x": 0,
+        "y": 587,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-3f62336c",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/reasoning.html",
+        "interactions": [
+          {
+            "domId": "reasoning-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回工作台"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-notes",
+      "title": "笔记编辑",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784886000000,
+      "canvasData": {
+        "x": 480,
+        "y": 6301,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-a49f056a",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/notes.html",
+        "interactions": [
+          {
+            "domId": "note-back",
+            "targetPageId": "page-management",
+            "transitionLabel": "返回管理"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-templates",
+      "title": "格式模板编辑",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784886000000,
+      "canvasData": {
+        "x": 480,
+        "y": 6674,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-3dd47fa7",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/templates.html",
+        "interactions": [
+          {
+            "domId": "template-back",
+            "targetPageId": "page-management",
+            "transitionLabel": "返回管理"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-playground",
+      "title": "提示词测试场",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784916000000,
+      "canvasData": {
+        "x": 480,
+        "y": 7483,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-2f9e7d05",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/playground.html",
+        "interactions": [
+          {
+            "domId": "playground-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回工作台"
+          },
+          {
+            "domId": "playground-add-note",
+            "targetPageId": "page-notes",
+            "transitionLabel": "保存为笔记"
+          },
+          {
+            "domId": "playground-security",
+            "targetPageId": "page-security",
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-prompt-detail",
+      "title": "提示词详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784916000000,
+      "canvasData": {
+        "x": 960,
+        "y": 1075,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-6dc2b195",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/prompt-detail.html",
+        "interactions": [
+          {
+            "domId": "detail-back",
+            "targetPageId": "page-management",
+            "transitionLabel": "返回管理"
+          },
+          {
+            "domId": "detail-history",
+            "targetPageId": "page-version-history",
+            "transitionLabel": "版本历史"
+          },
+          {
+            "domId": "detail-test",
+            "targetPageId": "page-playground",
+            "transitionLabel": "测试此提示词"
+          },
+          {
+            "domId": "detail-preview",
+            "targetPageId": "page-preview",
+            "transitionLabel": "预览"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-version-history",
+      "title": "版本历史",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784916000000,
+      "canvasData": {
+        "x": 480,
+        "y": 7047,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-385af800",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/version-history.html",
+        "interactions": [
+          {
+            "domId": "version-back",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "返回详情"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-search",
+      "title": "搜索结果",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784916000000,
+      "canvasData": {
+        "x": 0,
+        "y": 5113,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-24fd4ca8",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/search.html",
+        "interactions": [
+          {
+            "domId": "search-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "search-result-1",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看提示词"
+          },
+          {
+            "domId": "search-result-3",
+            "targetPageId": "page-notes",
+            "transitionLabel": "查看笔记"
+          },
+          {
+            "domId": "search-result-5",
+            "targetPageId": "page-templates",
+            "transitionLabel": "查看模板"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-notifications",
+      "title": "通知中心",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784916000000,
+      "canvasData": {
+        "x": 0,
+        "y": 5928,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-3975cea1",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/notifications.html",
+        "interactions": [
+          {
+            "domId": "notif-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "notif-view-1",
+            "targetPageId": "page-security",
+            "transitionLabel": "查看报告"
+          },
+          {
+            "domId": "notif-view-2",
+            "targetPageId": "page-preview",
+            "transitionLabel": "查看提示词"
+          },
+          {
+            "domId": "notif-view-3",
+            "targetPageId": "page-security",
+            "transitionLabel": "立即处理"
+          },
+          {
+            "domId": "notif-view-4",
+            "targetPageId": "page-version-history",
+            "transitionLabel": "查看历史"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-dashboard",
+      "title": "数据仪表盘",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 6751,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-0dcb3001",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/dashboard.html",
+        "interactions": [
+          {
+            "domId": "dash-quick-generate",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "快速生成"
+          },
+          {
+            "domId": "dash-view-analytics",
+            "targetPageId": "page-analytics",
+            "transitionLabel": "数据分析"
+          },
+          {
+            "domId": "dash-view-security",
+            "targetPageId": "page-security",
+            "transitionLabel": "安全概览"
+          },
+          {
+            "domId": "dash-recent-1",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看活动"
+          },
+          {
+            "domId": "dash-api-logs",
+            "targetPageId": "page-api-logs",
+            "transitionLabel": "查看API日志"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-compare",
+      "title": "提示词对比",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 4699,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-de4dbd32",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/compare.html",
+        "interactions": [
+          {
+            "domId": "compare-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "compare-add-note",
+            "targetPageId": "page-notes",
+            "transitionLabel": "添加为笔记"
+          },
+          {
+            "domId": "compare-security",
+            "targetPageId": "page-security",
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "compare-test",
+            "targetPageId": "page-playground",
+            "transitionLabel": "测试对比"
+          },
+          {
+            "domId": "compare-use-b",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "使用版本B"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-analytics",
+      "title": "数据分析",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 7257,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-1d43f3a8",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/analytics.html",
+        "interactions": [
+          {
+            "domId": "analytics-back",
+            "targetPageId": "page-dashboard",
+            "transitionLabel": "返回仪表盘"
+          },
+          {
+            "domId": "analytics-view-prompt",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看提示词"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-batch",
+      "title": "批量生成",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 4326,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-f82b3c3a",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/batch.html",
+        "interactions": [
+          {
+            "domId": "batch-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "batch-view-result",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看结果"
+          },
+          {
+            "domId": "batch-security",
+            "targetPageId": "page-security",
+            "transitionLabel": "批量安全检查"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-api-logs",
+      "title": "API 日志",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 6376,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-760ce3ee",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/api-logs.html",
+        "interactions": [
+          {
+            "domId": "api-logs-back",
+            "targetPageId": "page-settings",
+            "transitionLabel": "返回设置"
+          },
+          {
+            "domId": "api-logs-settings",
+            "targetPageId": "page-settings",
+            "transitionLabel": "API 配置"
+          },
+          {
+            "domId": "api-logs-detail",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看详情"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-role-detail",
+      "title": "角色详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 3817,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-010f79c4",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/role-detail.html",
+        "interactions": [
+          {
+            "domId": "role-back",
+            "targetPageId": "page-settings",
+            "transitionLabel": "返回设置"
+          },
+          {
+            "domId": "role-test",
+            "targetPageId": "page-playground",
+            "transitionLabel": "测试角色"
+          },
+          {
+            "domId": "role-use",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "应用角色"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-tags",
+      "title": "标签管理",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 480,
+        "y": 8924,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-715bec83",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/tags.html",
+        "interactions": [
+          {
+            "domId": "tags-back",
+            "targetPageId": "page-management",
+            "transitionLabel": "返回管理"
+          },
+          {
+            "domId": "tags-view-prompt",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看提示词"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-help",
+      "title": "帮助中心",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784946000000,
+      "canvasData": {
+        "x": 0,
+        "y": 3183,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-9c16ebc8",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/help.html",
+        "interactions": [
+          {
+            "domId": "help-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回"
+          },
+          {
+            "domId": "help-start",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "开始生成"
+          },
+          {
+            "domId": "help-settings",
+            "targetPageId": "page-settings",
+            "transitionLabel": "前往设置"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-history",
+      "title": "生成历史",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 1075,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-e31ff54a",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/history.html",
+        "interactions": [
+          {
+            "domId": "history-back",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "返回工作台"
+          },
+          {
+            "domId": "history-view-detail",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看详情"
+          },
+          {
+            "domId": "history-regenerate",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "重新生成"
+          },
+          {
+            "domId": "history-add-favorite",
+            "targetPageId": "page-favorites",
+            "transitionLabel": "添加收藏"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-favorites",
+      "title": "收藏夹",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 480,
+        "y": 7856,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-9f3f6bbe",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/favorites.html",
+        "interactions": [
+          {
+            "domId": "fav-view-detail",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "查看详情"
+          },
+          {
+            "domId": "fav-export",
+            "targetPageId": "page-export-center",
+            "transitionLabel": "导出收藏"
+          },
+          {
+            "domId": "fav-copy",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "复制使用"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-export-center",
+      "title": "导出中心",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 960,
+        "y": 7856,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-30d41f6c",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/export-center.html",
+        "interactions": [
+          {
+            "domId": "export-back",
+            "targetPageId": "page-management",
+            "transitionLabel": "返回管理"
+          },
+          {
+            "domId": "export-execute",
+            "targetPageId": "page-management",
+            "transitionLabel": "执行导出"
+          },
+          {
+            "domId": "export-download",
+            "targetPageId": "page-management",
+            "transitionLabel": "下载文件"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-model-hub",
+      "title": "模型广场",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 2490,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-3ef91493",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/model-hub.html",
+        "interactions": [
+          {
+            "domId": "model-add",
+            "targetPageId": "page-settings",
+            "transitionLabel": "添加模型连接"
+          },
+          {
+            "domId": "model-config",
+            "targetPageId": "page-settings",
+            "transitionLabel": "配置模型"
+          },
+          {
+            "domId": "model-test",
+            "targetPageId": "page-playground",
+            "transitionLabel": "测试连接"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-prompt-library",
+      "title": "提示词广场",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-f0114be2",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/prompt-library.html",
+        "interactions": [
+          {
+            "domId": "lib-use-prompt",
+            "targetPageId": "page-workspace",
+            "transitionLabel": "一键使用"
+          },
+          {
+            "domId": "lib-publish",
+            "targetPageId": "page-templates",
+            "transitionLabel": "发布提示词"
+          },
+          {
+            "domId": "lib-favorite",
+            "targetPageId": "page-favorites",
+            "transitionLabel": "收藏"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-variables",
+      "title": "变量管理",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 5511,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-8902dc90",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/variables.html",
+        "interactions": [
+          {
+            "domId": "var-create",
+            "targetPageId": "page-templates",
+            "transitionLabel": "新建变量"
+          },
+          {
+            "domId": "var-edit",
+            "targetPageId": "page-templates",
+            "transitionLabel": "编辑变量"
+          },
+          {
+            "domId": "var-detail",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "引用详情"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-workflow",
+      "title": "工作流编排",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 2117,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-cfb793f4",
+          "measuredAt": 1785316919869
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workflow.html",
+        "interactions": [
+          {
+            "domId": "wf-run",
+            "targetPageId": "page-playground",
+            "transitionLabel": "运行测试"
+          },
+          {
+            "domId": "wf-save",
+            "targetPageId": "page-management",
+            "transitionLabel": "保存工作流"
+          },
+          {
+            "domId": "wf-publish",
+            "targetPageId": "page-management",
+            "transitionLabel": "发布工作流"
+          },
+          {
+            "domId": "wf-node-config",
+            "targetPageId": "page-settings",
+            "transitionLabel": "节点配置"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-knowledge-base",
+      "title": "知识库",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784956000000,
+      "canvasData": {
+        "x": 0,
+        "y": 1705,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-5b82e67a",
+          "measuredAt": 1786722343153
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/knowledge-base.html",
+        "interactions": [
+          {
+            "domId": "kb-upload",
+            "targetPageId": "page-management",
+            "transitionLabel": "上传文档"
+          },
+          {
+            "domId": "kb-reindex",
+            "targetPageId": "page-management",
+            "transitionLabel": "重建索引"
+          },
+          {
+            "domId": "kb-doc-preview",
+            "targetPageId": "page-prompt-detail",
+            "transitionLabel": "文档预览"
+          },
+          {
+            "domId": "kb-search-test",
+            "targetPageId": "page-playground",
+            "transitionLabel": "检索测试"
+          },
+          {
+            "domId": "kb-new",
+            "targetPageId": "page-management",
+            "transitionLabel": "新建知识库"
+          },
+          {
+            "domId": "nav-dashboard",
+            "targetPageId": "page-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "仪表盘"
+          },
+          {
+            "domId": "nav-workspace",
+            "targetPageId": "page-workspace",
+            "hideEdge": true,
+            "transitionLabel": "主工作台"
+          },
+          {
+            "domId": "nav-management",
+            "targetPageId": "page-management",
+            "hideEdge": true,
+            "transitionLabel": "提示词管理"
+          },
+          {
+            "domId": "nav-security",
+            "targetPageId": "page-security",
+            "hideEdge": true,
+            "transitionLabel": "安全检查"
+          },
+          {
+            "domId": "nav-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "设置"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pending-page-monitor-dashboard",
+      "title": "monitor-dashboard",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 0,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-main-interface-anime",
+      "title": "main-interface-anime",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 480,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-control-dashboard-anime",
+      "title": "control-dashboard-anime",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 960,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-chat-interface-anime",
+      "title": "chat-interface-anime",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 1440,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-settings-anime",
+      "title": "settings-anime",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 1920,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-settings-full",
+      "title": "settings-full",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 2400,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-theme-workshop",
+      "title": "theme-workshop",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 2880,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-feature-toggles",
+      "title": "feature-toggles",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 3360,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-ai-config",
+      "title": "ai-config",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 3840,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-character-studio",
+      "title": "character-studio",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 4320,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-pet-behavior",
+      "title": "pet-behavior",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 4800,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    },
+    {
+      "id": "pending-page-module-control-center",
+      "title": "module-control-center",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784965748401,
+      "canvasData": {
+        "x": 5280,
+        "y": 9376,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": ""
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "提示词生成工具"
+  }
+}

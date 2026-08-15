@@ -1,0 +1,70 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-workspace", "page-management", "page-security", "page-settings"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": [
+      "left sidebar navigation",
+      "top bar with app title and status",
+      "main content area wrapper"
+    ],
+    "privateRegions": [],
+    "mutableSlots": ["activeNavItem", "pageTitle"],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-workspace",
+        "kind": "page-leaf",
+        "pageIds": ["page-workspace"],
+        "output": "pages/workspace.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "main workspace content: role selector, multi-modal type selector, prompt editor, preview panel, reasoning panel, quick security check bar"
+        ],
+        "mutableSlots": ["activeNavItem=workspace", "pageTitle=主工作台"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-management",
+        "kind": "page-leaf",
+        "pageIds": ["page-management"],
+        "output": "pages/management.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "prompt management content: preset library, notes with classification, format templates, search and filter"
+        ],
+        "mutableSlots": ["activeNavItem=management", "pageTitle=提示词管理"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-security",
+        "kind": "page-leaf",
+        "pageIds": ["page-security"],
+        "output": "pages/security.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "security check content: one-click check results, security issues, prompt defects, incompleteness analysis, fix suggestions"
+        ],
+        "mutableSlots": ["activeNavItem=security", "pageTitle=安全检查"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-settings"],
+        "output": "pages/settings.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "settings content: LLM API configuration, role management, app preferences, format preset management"
+        ],
+        "mutableSlots": ["activeNavItem=settings", "pageTitle=设置"],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}

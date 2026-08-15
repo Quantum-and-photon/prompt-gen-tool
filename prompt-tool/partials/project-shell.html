@@ -1,0 +1,86 @@
+<!-- ============================================================
+     PromptGen — Shared Desktop App Shell (project-shell fragment)
+     Brand: pgt | Theme: dark | Device: desktop | Lang: zh-CN
+     Mutable slots:
+       - <!-- SLOT:activeNavItem -->  (leaf pages set active nav here)
+       - data-slot="pageTitle"        (leaf pages set page title text)
+       - data-slot="pageContent"      (leaf pages inject at <!-- PAGE_CONTENT_PLACEHOLDER -->)
+     ============================================================ -->
+<div class="flex h-screen overflow-hidden bg-background text-foreground">
+
+  <!-- ===== Left Sidebar (240px) ===== -->
+  <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+    <!-- App logo -->
+    <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+        <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+      </div>
+      <span class="font-semibold text-sm">PromptGen</span>
+      <span class="text-xs text-muted-foreground">v1.0</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+      <!-- SLOT:activeNavItem -->
+      <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+        <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+        <span>主工作台</span>
+      </a>
+      <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+        <span>提示词管理</span>
+      </a>
+      <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+        <span>安全检查</span>
+      </a>
+      <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+        <span>设置</span>
+      </a>
+    </nav>
+
+    <!-- LLM connection status -->
+    <div class="p-3 flex-shrink-0 border-t border-border">
+      <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+        <span class="text-sm">GPT-4 Turbo</span>
+        <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ===== Main Area ===== -->
+  <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+    <!-- Top bar -->
+    <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+      <h1 class="text-base font-semibold" data-slot="pageTitle">主工作台</h1>
+      <div class="flex items-center gap-2">
+        <!-- Search -->
+        <div class="relative">
+          <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+          <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+        </div>
+        <!-- Notification bell -->
+        <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+        </button>
+        <!-- User avatar -->
+        <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content area — leaf pages inject private content here -->
+    <main class="flex-1 overflow-auto" data-slot="pageContent">
+      <!-- PAGE_CONTENT_PLACEHOLDER -->
+    </main>
+
+  </div>
+
+</div>

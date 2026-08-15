@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全检查</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+        <!-- ===== Left Sidebar (240px) ===== -->
+        <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+          <!-- App logo -->
+          <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+            <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+              <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+            </div>
+            <span class="font-semibold text-sm">PromptGen</span>
+            <span class="text-xs text-muted-foreground">v1.0</span>
+          </div>
+
+          <!-- Navigation -->
+          <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+            <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+              <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+              <span>主工作台</span>
+            </a>
+            <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+              <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+              <span>提示词管理</span>
+            </a>
+            <a href="#" data-dom-id="nav-security" data-nav-key="security" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+              <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+              <span>安全检查</span>
+            </a>
+            <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+              <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+              <span>设置</span>
+            </a>
+          </nav>
+
+          <!-- LLM connection status -->
+          <div class="p-3 flex-shrink-0 border-t border-border">
+            <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+              <span class="text-sm">GPT-4 Turbo</span>
+              <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- ===== Main Area ===== -->
+        <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+          <!-- Top bar -->
+          <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+            <h1 class="text-base font-semibold" data-slot="pageTitle">安全检查</h1>
+            <div class="flex items-center gap-2">
+              <!-- Search -->
+              <div class="relative">
+                <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+                <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+              </div>
+              <!-- Notification bell -->
+              <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </button>
+              <!-- User avatar -->
+              <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+              </div>
+            </div>
+          </header>
+
+          <!-- Content area -->
+          <main class="flex-1 min-h-0 overflow-y-auto" data-slot="pageContent" data-scroll-region="primary">
+
+            <!-- ===== Security Check Content ===== -->
+            <div class="h-full overflow-y-auto p-6 space-y-4">
+
+              <!-- 1. Top Check Bar -->
+              <div class="rounded-md border border-border bg-card p-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="shield-check" class="w-5 h-5 text-primary"></i>
+                    </div>
+                    <div>
+                      <div class="text-base font-semibold">提示词安全检查</div>
+                      <div class="text-sm text-muted-foreground">一键检查安全问题、缺陷和不完整性</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center">
+                    <button type="button" class="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                      <i data-lucide="scan-search" class="w-4 h-4"></i>
+                      <span>一键检查</span>
+                    </button>
+                    <span class="text-xs text-muted-foreground ml-3">上次检查: 2分钟前</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Summary Score Cards -->
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Card 1: 安全评分 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="text-xs text-muted-foreground">安全评分</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-3xl font-bold" style="color: var(--state-success);">92</span>
+                    <span class="text-xs rounded px-1.5 py-0.5" style="background-color: color-mix(in srgb, var(--state-success) 12%, transparent); color: var(--state-success);">良好</span>
+                  </div>
+                  <div class="mt-3 h-1.5 rounded-full bg-muted">
+                    <div class="h-1.5 rounded-full" style="background-color: var(--state-success); width: 92%;"></div>
+                  </div>
+                </div>
+
+                <!-- Card 2: 安全问题 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="text-xs text-muted-foreground">安全问题</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-3xl font-bold" style="color: var(--state-error);">2</span>
+                    <span class="text-xs rounded px-1.5 py-0.5" style="background-color: color-mix(in srgb, var(--state-error) 12%, transparent); color: var(--state-error);">需修复</span>
+                  </div>
+                </div>
+
+                <!-- Card 3: 提示词缺陷 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="text-xs text-muted-foreground">提示词缺陷</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-3xl font-bold" style="color: var(--state-warning);">3</span>
+                    <span class="text-xs rounded px-1.5 py-0.5" style="background-color: color-mix(in srgb, var(--state-warning) 12%, transparent); color: var(--state-warning);">建议优化</span>
+                  </div>
+                </div>
+
+                <!-- Card 4: 完整度 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="text-xs text-muted-foreground">完整度</div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-3xl font-bold" style="color: var(--state-info);">85%</span>
+                    <span class="text-xs rounded px-1.5 py-0.5" style="background-color: color-mix(in srgb, var(--state-info) 12%, transparent); color: var(--state-info);">可提升</span>
+                  </div>
+                  <div class="mt-3 h-1.5 rounded-full bg-muted">
+                    <div class="h-1.5 rounded-full" style="background-color: var(--state-info); width: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Security Issues Panel -->
+              <div class="rounded-md border border-border bg-card">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="alert-triangle" class="w-4 h-4" style="color: var(--state-error);"></i>
+                    <span class="text-sm font-semibold">安全问题</span>
+                    <span class="text-xs rounded-full px-2" style="background-color: color-mix(in srgb, var(--state-error) 12%, transparent); color: var(--state-error);">2</span>
+                  </div>
+                  <button type="button" class="text-xs text-muted-foreground hover:text-foreground transition-colors">全部展开</button>
+                </div>
+
+                <!-- Issue 1 -->
+                <div class="px-4 py-3">
+                  <div class="flex items-center">
+                    <span class="text-xs px-2 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-error) 12%, transparent); color: var(--state-error);">严重</span>
+                    <span class="text-sm font-medium ml-2">提示词注入风险</span>
+                    <span class="text-xs text-muted-foreground ml-2">第 3 行</span>
+                  </div>
+                  <div class="text-xs text-muted-foreground mt-1">检测到未过滤的用户输入可能被用作系统指令，存在提示词注入攻击风险</div>
+                  <div class="mt-2 rounded border border-border p-2 text-xs" style="font-family: var(--pgt-font-mono); background-color: color-mix(in srgb, var(--pgt-muted) 30%, transparent); color: color-mix(in srgb, var(--pgt-foreground) 80%, transparent);">
+                    <span>用户输入: </span><span style="color: var(--state-error);">{{user_input}}</span><br>
+                    <span>系统指令: 你是一个...</span>
+                  </div>
+                  <div class="mt-2 flex items-start gap-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--state-warning);"></i>
+                    <div class="text-xs">
+                      <span class="text-muted-foreground">修复建议: </span>
+                      <span>使用输入验证和转义机制，将用户输入与系统指令严格分离，添加明确的边界标记</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Issue 2 -->
+                <div class="px-4 py-3 border-t border-border">
+                  <div class="flex items-center">
+                    <span class="text-xs px-2 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-warning) 12%, transparent); color: var(--state-warning);">警告</span>
+                    <span class="text-sm font-medium ml-2">敏感信息泄露</span>
+                    <span class="text-xs text-muted-foreground ml-2">第 7 行</span>
+                  </div>
+                  <div class="text-xs text-muted-foreground mt-1">提示词中包含 API 密钥格式的字符串，可能导致敏感信息泄露</div>
+                  <div class="mt-2 rounded border border-border p-2 text-xs" style="font-family: var(--pgt-font-mono); background-color: color-mix(in srgb, var(--pgt-muted) 30%, transparent); color: color-mix(in srgb, var(--pgt-foreground) 80%, transparent);">
+                    <span style="color: var(--state-error);">sk-proj-xxxx...xxxx</span>
+                  </div>
+                  <div class="mt-2 flex items-start gap-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--state-warning);"></i>
+                    <div class="text-xs">
+                      <span class="text-muted-foreground">修复建议: </span>
+                      <span>移除所有硬编码的密钥和凭证，使用环境变量或安全的密钥管理服务</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Prompt Defects Panel -->
+              <div class="rounded-md border border-border bg-card">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4" style="color: var(--state-warning);"></i>
+                    <span class="text-sm font-semibold">提示词缺陷</span>
+                    <span class="text-xs rounded-full px-2" style="background-color: color-mix(in srgb, var(--state-warning) 12%, transparent); color: var(--state-warning);">3</span>
+                  </div>
+                  <button type="button" class="text-xs text-muted-foreground hover:text-foreground transition-colors">全部展开</button>
+                </div>
+
+                <!-- Defect 1 -->
+                <div class="px-4 py-3">
+                  <div class="flex items-center">
+                    <span class="text-xs px-2 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-warning) 12%, transparent); color: var(--state-warning);">中等</span>
+                    <span class="text-sm font-medium ml-2">角色定义不够明确</span>
+                  </div>
+                  <div class="text-xs text-muted-foreground mt-1">提示词中缺少具体的专业背景和经验年限描述，可能导致输出质量不稳定</div>
+                  <div class="mt-2 flex items-start gap-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--state-warning);"></i>
+                    <div class="text-xs">
+                      <span class="text-muted-foreground">修复建议: </span>
+                      <span>添加具体的角色定义，如「10年经验的安全审计专家」，包含专业领域和技能要求</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Defect 2 -->
+                <div class="px-4 py-3 border-t border-border">
+                  <div class="flex items-center">
+                    <span class="text-xs px-2 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-info) 12%, transparent); color: var(--state-info);">低</span>
+                    <span class="text-sm font-medium ml-2">缺少输出格式约束</span>
+                  </div>
+                  <div class="text-xs text-muted-foreground mt-1">未指定输出格式和长度限制，可能导致输出不一致</div>
+                  <div class="mt-2 flex items-start gap-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--state-warning);"></i>
+                    <div class="text-xs">
+                      <span class="text-muted-foreground">修复建议: </span>
+                      <span>明确输出格式（如 Markdown）、字数限制和结构要求</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Defect 3 -->
+                <div class="px-4 py-3 border-t border-border">
+                  <div class="flex items-center">
+                    <span class="text-xs px-2 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-warning) 12%, transparent); color: var(--state-warning);">中等</span>
+                    <span class="text-sm font-medium ml-2">上下文窗口利用不足</span>
+                  </div>
+                  <div class="text-xs text-muted-foreground mt-1">提示词未充分利用可用的上下文长度，缺少示例和背景信息</div>
+                  <div class="mt-2 flex items-start gap-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--state-warning);"></i>
+                    <div class="text-xs">
+                      <span class="text-muted-foreground">修复建议: </span>
+                      <span>添加 2-3 个 few-shot 示例，提供更丰富的上下文背景</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Incompleteness Analysis Panel -->
+              <div class="rounded-md border border-border bg-card">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="clipboard-list" class="w-4 h-4" style="color: var(--state-info);"></i>
+                    <span class="text-sm font-semibold">完整性分析</span>
+                    <span class="text-xs rounded-full px-2" style="background-color: color-mix(in srgb, var(--state-info) 12%, transparent); color: var(--state-info);">85%</span>
+                  </div>
+                </div>
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-success);"></i>
+                    <span class="text-foreground">角色定义</span>
+                    <span class="text-xs text-muted-foreground ml-auto">已包含</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-success);"></i>
+                    <span class="text-foreground">任务描述</span>
+                    <span class="text-xs text-muted-foreground ml-auto">已包含</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-success);"></i>
+                    <span class="text-foreground">约束条件</span>
+                    <span class="text-xs text-muted-foreground ml-auto">已包含</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="x-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-error);"></i>
+                    <span class="text-foreground">输出格式</span>
+                    <span class="text-xs ml-auto" style="color: var(--state-error);">缺失</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="x-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-error);"></i>
+                    <span class="text-foreground">Few-shot 示例</span>
+                    <span class="text-xs ml-auto" style="color: var(--state-error);">缺失</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-success);"></i>
+                    <span class="text-foreground">语言指定</span>
+                    <span class="text-xs text-muted-foreground ml-auto">已包含</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0" style="color: var(--state-warning);"></i>
+                    <span class="text-foreground">错误处理</span>
+                    <span class="text-xs ml-auto" style="color: var(--state-warning);">不完整</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </main>
+
+        </div>
+
+      </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

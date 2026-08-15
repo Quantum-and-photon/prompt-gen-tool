@@ -1,0 +1,40 @@
+# 构建产物
+build-release/
+build-debug/
+build/
+deploy-debug/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.ilk
+
+# Qt 生成文件
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.pro.user
+
+# 更新服务暂存
+*.old
+*.part
+update/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 日志与临时文件
+*.log
+*.tmp

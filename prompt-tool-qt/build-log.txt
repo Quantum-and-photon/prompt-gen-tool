@@ -1,0 +1,93 @@
+﻿C:/Qt/Tools/mingw1310_64/bin/mingw32-make -f Makefile.Release
+mingw32-make[1]: Entering directory 'D:/code/Trae/��ʾ�����ɹ���/prompt-tool-qt'
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\main.o main.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\MainWindow.o src\MainWindow.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\AppContext.o src\core\AppContext.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\DatabaseManager.o src\core\DatabaseManager.cpp
+mingw32-make.exe : src\core\DatabaseManager.cpp: In member function 'bool DatabaseManager::initialize()':
+At line:18 char:1
++ & 'C:\Qt\Tools\mingw1310_64\bin\mingw32-make.exe' '-j4' 2>&1 | Tee-Ob ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (src\core\Databa...:initialize()'::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src\core\DatabaseManager.cpp:54:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   54 |     m_db.exec("PRAGMA foreign_keys = ON;");
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase:1,
+                 from src\core\DatabaseManager.h:19,
+                 from src\core\DatabaseManager.cpp:7:
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+src\core\DatabaseManager.cpp:55:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   55 |     m_db.exec("PRAGMA journal_mode = WAL;");
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+src\core\DatabaseManager.cpp:56:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   56 |     m_db.exec("PRAGMA busy_timeout = 5000;");  // 并发访问时等待 5 秒
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+src\core\DatabaseManager.cpp: In member function 'QList<Prompt> DatabaseManager::archivedPrompts()':
+src\core\DatabaseManager.cpp:406:38: error: 'queryToPrompt' was not declared in this scope
+  406 |         while (q.next()) list.append(queryToPrompt(q));
+      |                                      ^~~~~~~~~~~~~
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\LLMClient.o src\core\LLMClient.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\NavigationManager.o src\core\NavigationManager.cpp
+mingw32-make[1]: *** [Makefile.Release:14330: release/DatabaseManager.o] Error 1
+mingw32-make[1]: *** Waiting for unfinished jobs....
+src\MainWindow.cpp: In lambda function:
+src\MainWindow.cpp:73:13: error: 'this' was not captured for this lambda function
+   73 |         show(); raise(); activateWindow();
+      |         ~~~~^~
+src\MainWindow.cpp:73:13: error: cannot call member function 'void QWidget::show()' without object
+src\MainWindow.cpp:73:22: error: 'this' was not captured for this lambda function
+   73 |         show(); raise(); activateWindow();
+      |                 ~~~~~^~
+src\MainWindow.cpp:73:22: error: cannot call member function 'void QWidget::raise()' without object
+src\MainWindow.cpp:73:40: error: 'this' was not captured for this lambda function
+   73 |         show(); raise(); activateWindow();
+      |                          ~~~~~~~~~~~~~~^~
+src\MainWindow.cpp:73:40: error: cannot call member function 'void QWidget::activateWindow()' without object
+src\MainWindow.cpp: In lambda function:
+src\MainWindow.cpp:77:13: error: 'this' was not captured for this lambda function
+   77 |         show(); raise(); activateWindow();
+      |         ~~~~^~
+src\MainWindow.cpp:77:13: error: cannot call member function 'void QWidget::show()' without object
+src\MainWindow.cpp:77:22: error: 'this' was not captured for this lambda function
+   77 |         show(); raise(); activateWindow();
+      |                 ~~~~~^~
+src\MainWindow.cpp:77:22: error: cannot call member function 'void QWidget::raise()' without object
+src\MainWindow.cpp:77:40: error: 'this' was not captured for this lambda function
+   77 |         show(); raise(); activateWindow();
+      |                          ~~~~~~~~~~~~~~^~
+src\MainWindow.cpp:77:40: error: cannot call member function 'void QWidget::activateWindow()' without object
+src\MainWindow.cpp: In lambda function:
+src\MainWindow.cpp:81:13: error: 'this' was not captured for this lambda function
+   81 |         show(); raise(); activateWindow();
+      |         ~~~~^~
+src\MainWindow.cpp:81:13: error: cannot call member function 'void QWidget::show()' without object
+src\MainWindow.cpp:81:22: error: 'this' was not captured for this lambda function
+   81 |         show(); raise(); activateWindow();
+      |                 ~~~~~^~
+src\MainWindow.cpp:81:22: error: cannot call member function 'void QWidget::raise()' without object
+src\MainWindow.cpp:81:40: error: 'this' was not captured for this lambda function
+   81 |         show(); raise(); activateWindow();
+      |                          ~~~~~~~~~~~~~~^~
+src\MainWindow.cpp:81:40: error: cannot call member function 'void QWidget::activateWindow()' without object
+mingw32-make[1]: *** [Makefile.Release:13794: release/MainWindow.o] Error 1
+src\core\LLMClient.cpp: In member function 'void LLMClient::fetchModels(std::function<void(bool, const QList<QString>&,
+ const QString&)>)':
+src\core\LLMClient.cpp:579:39: error: 'FollowRedirectsAttribute' is not a member of 'QNetworkRequest'
+  579 |     req.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~
+mingw32-make[1]: *** [Makefile.Release:14525: release/LLMClient.o] Error 1
+mingw32-make[1]: Leaving directory 'D:/code/Trae/��ʾ�����ɹ���/prompt-tool-qt'
+mingw32-make: *** [Makefile:45: release] Error 2

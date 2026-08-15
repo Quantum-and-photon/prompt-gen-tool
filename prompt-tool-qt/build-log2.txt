@@ -1,0 +1,46 @@
+﻿C:/Qt/Tools/mingw1310_64/bin/mingw32-make -f Makefile.Release
+mingw32-make[1]: Entering directory 'D:/code/Trae/��ʾ�����ɹ���/prompt-tool-qt'
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\MainWindow.o src\MainWindow.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\DatabaseManager.o src\core\DatabaseManager.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\LLMClient.o src\core\LLMClient.cpp
+g++ -c -fno-keep-inline-dllexport -Wall -Wno-unused-parameter -Wno-unused-variable -O2 -std=gnu++17 -Wall -Wextra -Wextra -fexceptions -mthreads -DUNICODE -D_UNICODE -DWIN32 -DMINGW_HAS_SECURE_API=1 -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_SVG_LIB -DQT_GUI_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -Isrc -IC:/Qt/6.12.0/mingw_64/include -IC:/Qt/6.12.0/mingw_64/include/QtPrintSupport -IC:/Qt/6.12.0/mingw_64/include/QtWidgets -IC:/Qt/6.12.0/mingw_64/include/QtSvg -IC:/Qt/6.12.0/mingw_64/include/QtGui -IC:/Qt/6.12.0/mingw_64/include/QtSql -IC:/Qt/6.12.0/mingw_64/include/QtNetwork -IC:/Qt/6.12.0/mingw_64/include/QtCore -Irelease -I/include -IC:/Qt/6.12.0/mingw_64/mkspecs/win32-g++  -o release\PromptService.o src\core\PromptService.cpp
+mingw32-make.exe : src\core\LLMClient.cpp: In member function 'void LLMClient::fetchModels(std::function<void(bool, con
+st QList<QString>&, const QString&)>)':
+At line:18 char:1
++ & 'C:\Qt\Tools\mingw1310_64\bin\mingw32-make.exe' '-j4' 2>&1 | Tee-Ob ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (src\core\LLMCli...t QString&)>)'::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src\core\LLMClient.cpp:579:39: error: 'FollowRedirectsAttribute' is not a member of 'QNetworkRequest'
+  579 |     req.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~
+src\core\DatabaseManager.cpp: In member function 'bool DatabaseManager::initialize()':
+src\core\DatabaseManager.cpp:58:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   58 |     m_db.exec("PRAGMA foreign_keys = ON;");
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase:1,
+                 from src\core\DatabaseManager.h:19,
+                 from src\core\DatabaseManager.cpp:7:
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+src\core\DatabaseManager.cpp:59:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   59 |     m_db.exec("PRAGMA journal_mode = WAL;");
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+src\core\DatabaseManager.cpp:60:14: warning: 'QSqlQuery QSqlDatabase::exec(const QString&) const' is deprecated: Use QS
+qlQuery::exec() instead. [-Wdeprecated-declarations]
+   60 |     m_db.exec("PRAGMA busy_timeout = 5000;");  // 并发访问时等待 5 秒
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h:72:15: note: declared here
+   72 |     QSqlQuery exec(const QString& query = QString()) const;
+      |               ^~~~
+mingw32-make[1]: *** [Makefile.Release:14525: release/LLMClient.o] Error 1
+mingw32-make[1]: *** Waiting for unfinished jobs....
+mingw32-make[1]: Leaving directory 'D:/code/Trae/��ʾ�����ɹ���/prompt-tool-qt'
+mingw32-make: *** [Makefile:45: release] Error 2

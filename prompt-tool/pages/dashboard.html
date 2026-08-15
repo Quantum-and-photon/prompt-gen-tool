@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仪表盘</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-dashboard" data-nav-key="dashboard" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i>
+            <span>仪表盘</span>
+          </a>
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+        <!-- Top bar -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <h1 class="text-base font-semibold" data-slot="pageTitle">仪表盘</h1>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 overflow-auto min-h-0" data-slot="pageContent" data-scroll-region="primary">
+          <div class="p-6 space-y-6">
+
+            <!-- ===== 1. Page title row ===== -->
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-semibold tracking-tight">数据概览</h2>
+                <p class="text-sm text-muted-foreground mt-1">实时掌握提示词生成与安全状况</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-dom-id="dash-view-analytics" class="flex items-center gap-1.5 px-3 py-2 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                  <span>数据分析</span>
+                </button>
+                <button data-dom-id="dash-quick-generate" class="flex items-center gap-1.5 px-3 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>快速生成</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== 2. KPI cards ===== -->
+            <div class="grid grid-cols-4 gap-4">
+              <!-- 提示词总数 -->
+              <div class="rounded-md border border-border bg-card p-5">
+                <div class="w-9 h-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <div class="mt-3 text-sm text-muted-foreground">提示词总数</div>
+                <div class="mt-1 flex items-end justify-between">
+                  <span class="text-2xl font-mono font-semibold">1,284</span>
+                  <span class="text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>12.5%
+                  </span>
+                </div>
+              </div>
+              <!-- 今日生成 -->
+              <div class="rounded-md border border-border bg-card p-5">
+                <div class="w-9 h-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div class="mt-3 text-sm text-muted-foreground">今日生成</div>
+                <div class="mt-1 flex items-end justify-between">
+                  <span class="text-2xl font-mono font-semibold">47</span>
+                  <span class="text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>+8
+                  </span>
+                </div>
+              </div>
+              <!-- 平均安全评分 -->
+              <div class="rounded-md border border-border bg-card p-5">
+                <div class="w-9 h-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div class="mt-3 text-sm text-muted-foreground">平均安全评分</div>
+                <div class="mt-1 flex items-end justify-between">
+                  <span class="text-2xl font-mono font-semibold">89</span>
+                  <span class="text-xs flex items-center gap-0.5" style="color: var(--state-success);">
+                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>2.1%
+                  </span>
+                </div>
+              </div>
+              <!-- 本月 Token 用量 -->
+              <div class="rounded-md border border-border bg-card p-5">
+                <div class="w-9 h-9 rounded-md bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div class="mt-3 text-sm text-muted-foreground">本月 Token 用量</div>
+                <div class="mt-1 flex items-end justify-between">
+                  <span class="text-2xl font-mono font-semibold">2.4M</span>
+                  <span class="text-xs flex items-center gap-0.5" style="color: var(--state-error);">
+                    <i data-lucide="arrow-down-right" class="w-3 h-3"></i>5.3%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 3. Trend + Donut ===== -->
+            <div class="flex gap-4">
+              <!-- Left: area line chart -->
+              <div class="flex-1 rounded-md border border-border bg-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="text-sm font-medium">生成趋势（近 30 天）</h3>
+                    <p class="text-xs text-muted-foreground mt-0.5">每日生成提示词数量</p>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs text-muted-foreground">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--pgt-primary);"></span>生成数</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 600 220" class="w-full h-auto" role="img" aria-label="生成趋势面积折线图">
+                  <defs>
+                    <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--pgt-primary)" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="var(--pgt-primary)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- grid lines -->
+                  <g stroke="var(--pgt-border)" stroke-width="1">
+                    <line x1="40" y1="20" x2="580" y2="20"/>
+                    <line x1="40" y1="77" x2="580" y2="77"/>
+                    <line x1="40" y1="133" x2="580" y2="133"/>
+                    <line x1="40" y1="190" x2="580" y2="190"/>
+                  </g>
+                  <!-- Y labels -->
+                  <g fill="var(--pgt-muted-foreground)" font-size="10" font-family="var(--pgt-font-mono)" text-anchor="end">
+                    <text x="34" y="24">60</text>
+                    <text x="34" y="81">40</text>
+                    <text x="34" y="137">20</text>
+                    <text x="34" y="194">0</text>
+                  </g>
+                  <!-- area fill -->
+                  <path d="M40,139 L94,128 L148,111 L202,119 L256,91 L310,99 L364,77 L418,82 L472,54 L526,63 L580,43 L580,190 L40,190 Z" fill="url(#trendFill)"/>
+                  <!-- line -->
+                  <path d="M40,139 L94,128 L148,111 L202,119 L256,91 L310,99 L364,77 L418,82 L472,54 L526,63 L580,43" fill="none" stroke="var(--pgt-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <!-- data dots -->
+                  <g fill="var(--pgt-primary)" stroke="var(--pgt-card)" stroke-width="2">
+                    <circle cx="40" cy="139" r="3"/>
+                    <circle cx="94" cy="128" r="3"/>
+                    <circle cx="148" cy="111" r="3"/>
+                    <circle cx="202" cy="119" r="3"/>
+                    <circle cx="256" cy="91" r="3"/>
+                    <circle cx="310" cy="99" r="3"/>
+                    <circle cx="364" cy="77" r="3"/>
+                    <circle cx="418" cy="82" r="3"/>
+                    <circle cx="472" cy="54" r="3"/>
+                    <circle cx="526" cy="63" r="3"/>
+                    <circle cx="580" cy="43" r="3"/>
+                  </g>
+                  <!-- X labels -->
+                  <g fill="var(--pgt-muted-foreground)" font-size="10" font-family="var(--pgt-font-mono)" text-anchor="middle">
+                    <text x="40" y="208">07/01</text>
+                    <text x="148" y="208">07/07</text>
+                    <text x="256" y="208">07/13</text>
+                    <text x="364" y="208">07/19</text>
+                    <text x="472" y="208">07/25</text>
+                    <text x="580" y="208">07/30</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Right: donut chart -->
+              <div class="w-80 rounded-md border border-border bg-card p-5">
+                <h3 class="text-sm font-medium">提示词类型分布</h3>
+                <p class="text-xs text-muted-foreground mt-0.5">按生成类型统计</p>
+                <div class="mt-4 flex justify-center">
+                  <svg viewBox="0 0 140 140" class="w-36 h-36" role="img" aria-label="提示词类型分布环形图">
+                    <g transform="rotate(-90 70 70)">
+                      <circle cx="70" cy="70" r="55" fill="none" stroke="var(--pgt-primary)" stroke-width="16" stroke-dasharray="145.14 345.58" stroke-dashoffset="0"/>
+                      <circle cx="70" cy="70" r="55" fill="none" stroke="var(--pgt-neutral-400)" stroke-width="16" stroke-dasharray="79.48 345.58" stroke-dashoffset="-145.14"/>
+                      <circle cx="70" cy="70" r="55" fill="none" stroke="var(--pgt-neutral-500)" stroke-width="16" stroke-dasharray="62.20 345.58" stroke-dashoffset="-224.62"/>
+                      <circle cx="70" cy="70" r="55" fill="none" stroke="var(--pgt-neutral-600)" stroke-width="16" stroke-dasharray="58.75 345.58" stroke-dashoffset="-286.82"/>
+                    </g>
+                    <text x="70" y="66" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="600" font-family="var(--pgt-font-mono)" fill="var(--pgt-foreground)">1,284</text>
+                    <text x="70" y="84" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="var(--pgt-muted-foreground)">总数</text>
+                  </svg>
+                </div>
+                <div class="mt-4 space-y-2">
+                  <div class="flex items-center gap-2 text-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm flex-shrink-0" style="background: var(--pgt-primary);"></span>
+                    <span class="flex-1">软件</span>
+                    <span class="text-muted-foreground font-mono text-xs">42%</span>
+                    <span class="font-mono text-xs w-12 text-right">539</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm flex-shrink-0" style="background: var(--pgt-neutral-400);"></span>
+                    <span class="flex-1">图片</span>
+                    <span class="text-muted-foreground font-mono text-xs">23%</span>
+                    <span class="font-mono text-xs w-12 text-right">295</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm flex-shrink-0" style="background: var(--pgt-neutral-500);"></span>
+                    <span class="flex-1">视频</span>
+                    <span class="text-muted-foreground font-mono text-xs">18%</span>
+                    <span class="font-mono text-xs w-12 text-right">231</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm flex-shrink-0" style="background: var(--pgt-neutral-600);"></span>
+                    <span class="flex-1">音频</span>
+                    <span class="text-muted-foreground font-mono text-xs">17%</span>
+                    <span class="font-mono text-xs w-12 text-right">219</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 4. Recent activity + bar chart ===== -->
+            <div class="flex gap-4">
+              <!-- Left: recent activity -->
+              <div class="flex-1 rounded-md border border-border bg-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-sm font-medium">最近活动</h3>
+                  <button class="text-xs text-primary hover:underline transition-colors">查看全部</button>
+                </div>
+                <div class="space-y-1">
+                  <!-- activity 1 -->
+                  <div data-dom-id="dash-recent-1" class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm">生成代码审查提示词</div>
+                      <div class="text-xs text-muted-foreground">技术专家 · 软件类型</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground flex-shrink-0">2 分钟前</span>
+                  </div>
+                  <!-- activity 2 -->
+                  <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm">安全检查通过</div>
+                      <div class="text-xs text-muted-foreground">评分 92 · 无风险项</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground flex-shrink-0">15 分钟前</span>
+                  </div>
+                  <!-- activity 3 -->
+                  <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="bookmark" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm">添加笔记"SQL注入案例"</div>
+                      <div class="text-xs text-muted-foreground">收藏至安全知识库</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground flex-shrink-0">1 小时前</span>
+                  </div>
+                  <!-- activity 4 -->
+                  <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="users" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm">切换角色为数据分析师</div>
+                      <div class="text-xs text-muted-foreground">会话上下文已更新</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground flex-shrink-0">3 小时前</span>
+                  </div>
+                  <!-- activity 5 -->
+                  <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm">批量生成完成 12 条</div>
+                      <div class="text-xs text-muted-foreground">图片类型 · 平均评分 87</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground flex-shrink-0">昨天</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: bar chart -->
+              <div class="w-80 rounded-md border border-border bg-card p-5">
+                <h3 class="text-sm font-medium">安全评分趋势（近 7 天）</h3>
+                <p class="text-xs text-muted-foreground mt-0.5">平均安全评分变化</p>
+                <div class="mt-4">
+                  <svg viewBox="0 0 280 180" class="w-full h-auto" role="img" aria-label="安全评分柱状图">
+                    <defs>
+                      <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--pgt-primary)" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="var(--pgt-primary)" stop-opacity="0.35"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- baseline -->
+                    <line x1="10" y1="155" x2="270" y2="155" stroke="var(--pgt-border)" stroke-width="1"/>
+                    <!-- bars -->
+                    <g>
+                      <rect x="12" y="53.6" width="28" height="101.4" rx="2" fill="url(#barFill)"/>
+                      <rect x="50" y="51" width="28" height="104" rx="2" fill="url(#barFill)"/>
+                      <rect x="88" y="47.1" width="28" height="107.9" rx="2" fill="url(#barFill)"/>
+                      <rect x="126" y="44.5" width="28" height="110.5" rx="2" fill="url(#barFill)"/>
+                      <rect x="164" y="41.9" width="28" height="113.1" rx="2" fill="url(#barFill)"/>
+                      <rect x="202" y="38" width="28" height="117" rx="2" fill="url(#barFill)"/>
+                      <rect x="240" y="35.4" width="28" height="119.6" rx="2" fill="url(#barFill)"/>
+                    </g>
+                    <!-- top values -->
+                    <g fill="var(--pgt-foreground)" font-size="9" font-family="var(--pgt-font-mono)" text-anchor="middle" opacity="0.85">
+                      <text x="26" y="48">78</text>
+                      <text x="64" y="45">80</text>
+                      <text x="102" y="42">83</text>
+                      <text x="140" y="39">85</text>
+                      <text x="178" y="36">87</text>
+                      <text x="216" y="33">90</text>
+                      <text x="254" y="30">92</text>
+                    </g>
+                    <!-- day labels -->
+                    <g fill="var(--pgt-muted-foreground)" font-size="10" text-anchor="middle">
+                      <text x="26" y="170">周一</text>
+                      <text x="64" y="170">周二</text>
+                      <text x="102" y="170">周三</text>
+                      <text x="140" y="170">周四</text>
+                      <text x="178" y="170">周五</text>
+                      <text x="216" y="170">周六</text>
+                      <text x="254" y="170">周日</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 5. LLM stats + security overview ===== -->
+            <div class="grid grid-cols-3 gap-4">
+              <!-- LLM stats (2 cols) -->
+              <div class="col-span-2 rounded-md border border-border bg-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-sm font-medium">LLM 调用统计</h3>
+                  <button data-dom-id="dash-api-logs" class="text-xs text-primary hover:underline transition-colors">查看 API 日志 →</button>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                  <!-- 总调用 -->
+                  <div class="rounded-md border border-border bg-muted/30 p-4">
+                    <div class="text-xs text-muted-foreground">总调用</div>
+                    <div class="mt-1 text-xl font-mono font-semibold">12.8k</div>
+                    <svg viewBox="0 0 80 24" class="mt-2 w-full h-6" aria-hidden="true">
+                      <polyline points="0,18 13,14 26,16 40,10 53,12 66,6 80,8" fill="none" stroke="var(--pgt-primary)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <!-- 成功率 -->
+                  <div class="rounded-md border border-border bg-muted/30 p-4">
+                    <div class="text-xs text-muted-foreground">成功率</div>
+                    <div class="mt-1 text-xl font-mono font-semibold">99.2%</div>
+                    <svg viewBox="0 0 80 24" class="mt-2 w-full h-6" aria-hidden="true">
+                      <polyline points="0,14 13,12 26,13 40,9 53,10 66,7 80,6" fill="none" stroke="var(--state-success)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <!-- 平均延迟 -->
+                  <div class="rounded-md border border-border bg-muted/30 p-4">
+                    <div class="text-xs text-muted-foreground">平均延迟</div>
+                    <div class="mt-1 text-xl font-mono font-semibold">1.2s</div>
+                    <svg viewBox="0 0 80 24" class="mt-2 w-full h-6" aria-hidden="true">
+                      <polyline points="0,8 13,12 26,10 40,14 53,11 66,15 80,13" fill="none" stroke="var(--pgt-neutral-400)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Security overview (1 col) -->
+              <div class="rounded-md border border-border bg-card p-5 flex flex-col">
+                <div>
+                  <h3 class="text-sm font-medium">快捷安全概览</h3>
+                  <p class="text-xs text-muted-foreground mt-0.5">本月安全检查通过率</p>
+                </div>
+                <div class="mt-4 flex items-center gap-4 flex-1">
+                  <svg viewBox="0 0 100 100" class="w-20 h-20 flex-shrink-0" role="img" aria-label="通过率圆环进度">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--pgt-border)" stroke-width="8"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--pgt-primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="236.25 251.33" transform="rotate(-90 50 50)"/>
+                  </svg>
+                  <div>
+                    <div class="text-3xl font-mono font-semibold">94%</div>
+                    <div class="text-xs text-muted-foreground mt-1">通过率</div>
+                    <div class="text-xs mt-1 flex items-center gap-0.5" style="color: var(--state-success);">
+                      <i data-lucide="arrow-up-right" class="w-3 h-3"></i>较上月 +3%
+                    </div>
+                  </div>
+                </div>
+                <button data-dom-id="dash-view-security" class="mt-4 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>前往安全检查</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

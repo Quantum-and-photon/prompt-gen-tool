@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提示词广场</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-dashboard" data-nav-key="dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i>
+            <span>仪表盘</span>
+          </a>
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+        <!-- Top bar -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <h1 class="text-base font-semibold" data-slot="pageTitle">提示词广场</h1>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 overflow-auto min-h-0" data-slot="pageContent" data-scroll-region="primary">
+          <div class="p-6 space-y-6">
+
+            <!-- ===== 1. Hero 横幅区 ===== -->
+            <section class="relative rounded-lg border border-border overflow-hidden" style="background: radial-gradient(120% 120% at 80% 0%, color-mix(in srgb, var(--pgt-primary) 22%, transparent) 0%, transparent 55%), linear-gradient(180deg, var(--pgt-card) 0%, var(--pgt-muted) 100%);">
+              <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, var(--pgt-foreground) 1px, transparent 0); background-size: 22px 22px;"></div>
+              <div class="relative px-8 py-10">
+                <div class="flex items-start justify-between gap-6">
+                  <div class="flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: color-mix(in srgb, var(--pgt-primary) 16%, transparent); color: var(--pgt-primary);">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i>
+                        社区精选 · 持续更新
+                      </span>
+                      <span class="text-xs text-muted-foreground font-mono">12,486 个提示词</span>
+                    </div>
+                    <h2 class="text-2xl font-semibold tracking-tight">发现优质提示词</h2>
+                    <p class="text-sm text-muted-foreground mt-1.5">汇聚 12,000+ 社区创作者智慧，一键复用，让 AI 为你所用</p>
+
+                    <!-- 搜索框 -->
+                    <div class="mt-5 relative">
+                      <input data-dom-id="lib-search" type="text" aria-label="搜索社区提示词" placeholder="搜索 12,000+ 社区提示词..." class="w-full h-12 pl-12 pr-32 rounded-md border border-border bg-card text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent shadow-sm" />
+                      <i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+                      <button class="absolute right-2 top-1/2 -translate-y-1/2 h-8 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="scan-search" class="w-4 h-4"></i>
+                        <span>搜索</span>
+                      </button>
+                    </div>
+
+                    <!-- 热门搜索词 pills -->
+                    <div class="mt-4 flex items-center gap-2 flex-wrap">
+                      <span class="text-xs text-muted-foreground flex items-center gap-1">
+                        <i data-lucide="flame" class="w-3 h-3"></i>
+                        热门搜索
+                      </span>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">AI绘画</button>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">代码助手</button>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">剧本创作</button>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">翻译</button>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">营销文案</button>
+                      <button class="px-2.5 py-1 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs transition-colors">数据分析</button>
+                    </div>
+                  </div>
+
+                  <!-- 右上角：发布我的提示词按钮 -->
+                  <div class="flex-shrink-0">
+                    <button data-dom-id="lib-publish" class="flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                      <i data-lucide="plus" class="w-4 h-4"></i>
+                      <span>发布我的提示词</span>
+                    </button>
+                    <div class="mt-2 text-xs text-muted-foreground text-right">分享即得积分</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== 2. 分类导航栏 ===== -->
+            <section class="rounded-md border border-border bg-card p-2">
+              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <!-- 全部（选中） -->
+                <button data-dom-id="lib-category-all" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex-shrink-0">
+                  <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                  <span>全部</span>
+                  <span class="font-mono text-xs opacity-80">7.6k</span>
+                </button>
+                <!-- 写作 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #3b82f6 20%, transparent); color: #60a5fa;">
+                    <i data-lucide="pen-tool" class="w-3 h-3"></i>
+                  </span>
+                  <span>写作</span>
+                  <span class="font-mono text-xs">2.1k</span>
+                </button>
+                <!-- 编程 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #22c55e 20%, transparent); color: #4ade80;">
+                    <i data-lucide="code-2" class="w-3 h-3"></i>
+                  </span>
+                  <span>编程</span>
+                  <span class="font-mono text-xs">1.8k</span>
+                </button>
+                <!-- 营销 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #f97316 20%, transparent); color: #fb923c;">
+                    <i data-lucide="megaphone" class="w-3 h-3"></i>
+                  </span>
+                  <span>营销</span>
+                  <span class="font-mono text-xs">980</span>
+                </button>
+                <!-- 设计 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #ec4899 20%, transparent); color: #f472b6;">
+                    <i data-lucide="palette" class="w-3 h-3"></i>
+                  </span>
+                  <span>设计</span>
+                  <span class="font-mono text-xs">756</span>
+                </button>
+                <!-- 教育 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #06b6d4 20%, transparent); color: #22d3ee;">
+                    <i data-lucide="graduation-cap" class="w-3 h-3"></i>
+                  </span>
+                  <span>教育</span>
+                  <span class="font-mono text-xs">620</span>
+                </button>
+                <!-- 商业 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #a855f7 20%, transparent); color: #c084fc;">
+                    <i data-lucide="briefcase" class="w-3 h-3"></i>
+                  </span>
+                  <span>商业</span>
+                  <span class="font-mono text-xs">540</span>
+                </button>
+                <!-- 生活 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #f59e0b 20%, transparent); color: #fbbf24;">
+                    <i data-lucide="coffee" class="w-3 h-3"></i>
+                  </span>
+                  <span>生活</span>
+                  <span class="font-mono text-xs">430</span>
+                </button>
+                <!-- 角色 -->
+                <button class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex-shrink-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center" style="background-color: color-mix(in srgb, #8b5cf6 20%, transparent); color: #a78bfa;">
+                    <i data-lucide="users" class="w-3 h-3"></i>
+                  </span>
+                  <span>角色</span>
+                  <span class="font-mono text-xs">380</span>
+                </button>
+                <div class="ml-auto flex items-center gap-2 pr-2">
+                  <button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                    <span>最新</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== 主区域：左侧内容 + 右侧栏 ===== -->
+            <div class="flex gap-4">
+
+              <!-- ===== 左侧主区域 ===== -->
+              <div class="flex-1 min-w-0 space-y-6">
+
+                <!-- ===== 3. 精选推荐区 ===== -->
+                <section>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="award" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">精选推荐</h3>
+                      <span class="text-xs text-muted-foreground">编辑甄选 · 值得一试</span>
+                    </div>
+                    <button class="text-xs text-primary hover:underline transition-colors flex items-center gap-1">
+                      查看全部
+                      <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4">
+                    <!-- 精选卡片 1 -->
+                    <article class="rounded-md border border-border bg-card overflow-hidden hover:border-primary/50 transition-colors group">
+                      <!-- 封面色块 -->
+                      <div class="h-28 relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1 0%, #818cf8 50%, #a5b4fc 100%);">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 30%, #ffffff 0, transparent 40%), radial-gradient(circle at 80% 70%, #ffffff 0, transparent 30%);"></div>
+                        <div class="absolute top-3 left-3">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.95); color: #1f1300;">
+                            <i data-lucide="crown" class="w-3 h-3"></i>
+                            编辑推荐
+                          </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 w-12 h-12 rounded-md flex items-center justify-center" style="background-color: rgba(255,255,255,0.18); backdrop-filter: blur(4px);">
+                          <i data-lucide="image" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 text-white">
+                          <div class="text-xs opacity-80 font-mono">DESIGN · AI 绘画</div>
+                        </div>
+                      </div>
+                      <!-- 内容 -->
+                      <div class="p-4">
+                        <h4 class="text-sm font-semibold leading-snug">Midjourney 电影级质感提示词</h4>
+                        <!-- 作者 -->
+                        <div class="mt-2.5 flex items-center gap-2">
+                          <div class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium text-white" style="background: linear-gradient(135deg, #f59e0b, #f97316);">林</div>
+                          <span class="text-xs text-muted-foreground">林夕_ArtLab</span>
+                          <span class="text-xs text-muted-foreground">·</span>
+                          <span class="text-xs text-muted-foreground font-mono">2 天前</span>
+                        </div>
+                        <p class="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">通过光影、镜头、材质三维度参数化控制，生成具有电影级质感的 Midjourney 图像，附带 28 种风格预设模板。</p>
+                        <!-- 底部统计 -->
+                        <div class="mt-3 pt-3 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">3,247</span>
+                          </span>
+                          <span class="flex items-center gap-1" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono text-foreground">4.9</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="bookmark" class="w-3 h-3"></i>
+                            <span class="font-mono">812</span>
+                          </span>
+                        </div>
+                        <button data-dom-id="lib-use-prompt" class="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors">
+                          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                          <span>一键使用</span>
+                        </button>
+                      </div>
+                    </article>
+
+                    <!-- 精选卡片 2 -->
+                    <article class="rounded-md border border-border bg-card overflow-hidden hover:border-primary/50 transition-colors group">
+                      <div class="h-28 relative overflow-hidden" style="background: linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #818cf8 100%);">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 70% 20%, #ffffff 0, transparent 35%), radial-gradient(circle at 30% 80%, #ffffff 0, transparent 30%);"></div>
+                        <div class="absolute top-3 left-3">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.95); color: #1f1300;">
+                            <i data-lucide="crown" class="w-3 h-3"></i>
+                            编辑推荐
+                          </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 w-12 h-12 rounded-md flex items-center justify-center" style="background-color: rgba(255,255,255,0.18); backdrop-filter: blur(4px);">
+                          <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 text-white">
+                          <div class="text-xs opacity-80 font-mono">CODE · 编程</div>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="text-sm font-semibold leading-snug">高级代码审查专家 System Prompt</h4>
+                        <div class="mt-2.5 flex items-center gap-2">
+                          <div class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium text-white" style="background: linear-gradient(135deg, #22c55e, #16a34a);">D</div>
+                          <span class="text-xs text-muted-foreground">DevPro_陈</span>
+                          <span class="text-xs text-muted-foreground">·</span>
+                          <span class="text-xs text-muted-foreground font-mono">5 天前</span>
+                        </div>
+                        <p class="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">覆盖 12 种编程语言的深度代码审查专家，自动识别安全漏洞、性能瓶颈、代码异味，并给出可执行的修复建议。</p>
+                        <div class="mt-3 pt-3 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">5,891</span>
+                          </span>
+                          <span class="flex items-center gap-1" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono text-foreground">4.8</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="bookmark" class="w-3 h-3"></i>
+                            <span class="font-mono">1.2k</span>
+                          </span>
+                        </div>
+                        <button class="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors">
+                          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                          <span>一键使用</span>
+                        </button>
+                      </div>
+                    </article>
+
+                    <!-- 精选卡片 3 -->
+                    <article class="rounded-md border border-border bg-card overflow-hidden hover:border-primary/50 transition-colors group">
+                      <div class="h-28 relative overflow-hidden" style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #818cf8 100%);">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 40% 60%, #ffffff 0, transparent 30%), radial-gradient(circle at 85% 25%, #ffffff 0, transparent 35%);"></div>
+                        <div class="absolute top-3 left-3">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.95); color: #1f1300;">
+                            <i data-lucide="crown" class="w-3 h-3"></i>
+                            编辑推荐
+                          </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 w-12 h-12 rounded-md flex items-center justify-center" style="background-color: rgba(255,255,255,0.18); backdrop-filter: blur(4px);">
+                          <i data-lucide="megaphone" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3 text-white">
+                          <div class="text-xs opacity-80 font-mono">MARKETING · 营销</div>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="text-sm font-semibold leading-snug">小红书爆款笔记生成器 V3</h4>
+                        <div class="mt-2.5 flex items-center gap-2">
+                          <div class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium text-white" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">夏</div>
+                          <span class="text-xs text-muted-foreground">夏目营销笔记</span>
+                          <span class="text-xs text-muted-foreground">·</span>
+                          <span class="text-xs text-muted-foreground font-mono">1 周前</span>
+                        </div>
+                        <p class="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">基于 10w+ 爆款笔记拆解，自动生成符合小红书算法的标题、正文、话题标签组合，支持 8 大行业模板。</p>
+                        <div class="mt-3 pt-3 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">8,124</span>
+                          </span>
+                          <span class="flex items-center gap-1" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono text-foreground">4.9</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="bookmark" class="w-3 h-3"></i>
+                            <span class="font-mono">2.3k</span>
+                          </span>
+                        </div>
+                        <button class="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors">
+                          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                          <span>一键使用</span>
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+
+                <!-- ===== 4. 社区提示词列表 ===== -->
+                <section>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="users" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">社区提示词</h3>
+                      <span class="text-xs text-muted-foreground">8,432 位创作者 · 实时更新</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button class="flex items-center gap-1 px-2 py-1 rounded text-xs bg-muted text-foreground">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        网格
+                      </button>
+                      <button class="flex items-center gap-1 px-2 py-1 rounded text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                        列表
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <!-- 社区卡片 1 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #ec4899 16%, transparent); color: #f472b6;">
+                        <i data-lucide="image" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">Midjourney 质感提示词合集</h4>
+                          <button data-dom-id="lib-favorite" class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>设计研究所</span>
+                          <span>·</span>
+                          <span class="font-mono">3 小时前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">收录 50+ 种材质质感提示词：金属、玻璃、皮革、丝绸...</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #ec4899 14%, transparent); color: #f472b6;">Midjourney</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">质感</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">合集</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.9</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">1,847</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 2 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #22c55e 16%, transparent); color: #4ade80;">
+                        <i data-lucide="bug" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">Python Bug 修复专家</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>PyCrafter</span>
+                          <span>·</span>
+                          <span class="font-mono">6 小时前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">粘贴报错信息即可获得根因分析与修复方案，附测试用例</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #22c55e 14%, transparent); color: #4ade80;">Python</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">调试</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">Debug</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.8</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">2,348</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 3 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #f97316 16%, transparent); color: #fb923c;">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">小红书爆款标题生成器</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>内容增长官</span>
+                          <span>·</span>
+                          <span class="font-mono">12 小时前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">输入产品关键词，生成 10 个符合平台调性的爆款标题</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #f97316 14%, transparent); color: #fb923c;">小红书</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">标题</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">爆款</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.9</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">3,156</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 4 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #3b82f6 16%, transparent); color: #60a5fa;">
+                        <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">短视频剧本框架大师</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>剧本工坊</span>
+                          <span>·</span>
+                          <span class="font-mono">1 天前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">30 秒短视频脚本框架，含开场钩子、冲突、反转、CTA</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #3b82f6 14%, transparent); color: #60a5fa;">短视频</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">剧本</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">抖音</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star-half" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.5</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">1,523</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 5 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #06b6d4 16%, transparent); color: #22d3ee;">
+                        <i data-lucide="table-2" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">Excel 数据透视表助手</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>数据老炮</span>
+                          <span>·</span>
+                          <span class="font-mono">1 天前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">自然语言生成透视表公式与图表配置，告别手动拖拽</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #06b6d4 14%, transparent); color: #22d3ee;">Excel</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">数据分析</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">办公</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.7</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">987</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 6 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #a855f7 16%, transparent); color: #c084fc;">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">学术论文润色专家</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>AcademicLab</span>
+                          <span>·</span>
+                          <span class="font-mono">2 天前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">符合 SCI 期刊语言规范的学术润色，保留专业术语准确性</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #a855f7 14%, transparent); color: #c084fc;">学术</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">润色</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">SCI</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.9</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">1,672</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 7 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #f59e0b 16%, transparent); color: #fbbf24;">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">电商详情页文案生成器</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>电商增长营</span>
+                          <span>·</span>
+                          <span class="font-mono">2 天前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">卖点拆解 + 痛点触发 + 转化 CTA，三段式详情页文案</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #f59e0b 14%, transparent); color: #fbbf24;">电商</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">详情页</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">转化</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star-half" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.6</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">2,041</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- 社区卡片 8 -->
+                    <article class="rounded-md border border-border bg-card p-4 hover:border-primary/50 transition-colors flex gap-3">
+                      <div class="w-10 h-10 rounded-md flex-shrink-0 flex items-center justify-center" style="background-color: color-mix(in srgb, #8b5cf6 16%, transparent); color: #a78bfa;">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <h4 class="text-sm font-medium truncate">产品 PRD 文档助手</h4>
+                          <button class="text-muted-foreground hover:text-primary transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <span>PM_周明</span>
+                          <span>·</span>
+                          <span class="font-mono">3 天前</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-muted-foreground truncate">输入需求描述，生成结构化 PRD：背景、目标、功能、流程图</p>
+                        <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, #8b5cf6 14%, transparent); color: #a78bfa;">产品</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">PRD</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background-color: color-mix(in srgb, var(--pgt-muted-foreground) 14%, transparent); color: var(--pgt-muted-foreground);">文档</span>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
+                          <span class="flex items-center gap-0.5" style="color: var(--state-warning);">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            <span class="font-mono ml-0.5 text-foreground">4.8</span>
+                          </span>
+                          <span class="flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span class="font-mono">1,205</span>
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- 加载更多 -->
+                  <div class="mt-4 flex items-center justify-center">
+                    <button class="flex items-center gap-1.5 px-4 py-2 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                      <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                      <span>加载更多提示词</span>
+                    </button>
+                  </div>
+                </section>
+
+              </div>
+
+              <!-- ===== 5. 右侧栏 (w-72) ===== -->
+              <aside class="w-72 flex-shrink-0 space-y-4">
+
+                <!-- 本周热门排行 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="flame" class="w-4 h-4" style="color: var(--state-error);"></i>
+                      <h3 class="text-sm font-medium">本周热门排行</h3>
+                    </div>
+                    <span class="text-xs text-muted-foreground font-mono">TOP 5</span>
+                  </div>
+                  <div class="space-y-1">
+                    <!-- rank 1 -->
+                    <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold font-mono text-white" style="background: linear-gradient(135deg, #f59e0b, #f97316);">1</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">ChatGPT 万能角色设定</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">使用 12.4k · ★ 4.9</div>
+                      </div>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0"></i>
+                    </div>
+                    <!-- rank 2 -->
+                    <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold font-mono text-white" style="background: linear-gradient(135deg, #a855f7, #8b5cf6);">2</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">Midjourney v6 参数宝典</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">使用 9.8k · ★ 4.9</div>
+                      </div>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0"></i>
+                    </div>
+                    <!-- rank 3 -->
+                    <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold font-mono text-white" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">3</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">周报一键生成器</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">使用 8.2k · ★ 4.8</div>
+                      </div>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0"></i>
+                    </div>
+                    <!-- rank 4 -->
+                    <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold font-mono" style="background-color: var(--pgt-muted-foreground); color: var(--pgt-background);">4</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">公众号爆款选题助手</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">使用 6.5k · ★ 4.7</div>
+                      </div>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0"></i>
+                    </div>
+                    <!-- rank 5 -->
+                    <div class="flex items-center gap-3 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <span class="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold font-mono" style="background-color: var(--pgt-muted-foreground); color: var(--pgt-background);">5</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">SQL 查询优化专家</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">使用 5.9k · ★ 4.8</div>
+                      </div>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-muted-foreground flex-shrink-0"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 热门创作者 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="user-check" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">热门创作者</h3>
+                    </div>
+                    <button class="text-xs text-primary hover:underline transition-colors">更多</button>
+                  </div>
+                  <div class="space-y-3">
+                    <!-- creator 1 -->
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium text-white flex-shrink-0" style="background: linear-gradient(135deg, #f59e0b, #f97316);">林</div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium truncate">林夕_ArtLab</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">86 提示词 · 12.4k 收藏</div>
+                      </div>
+                      <button class="px-2 py-1 rounded text-[10px] font-medium border border-primary text-primary hover:bg-primary/10 transition-colors flex-shrink-0">关注</button>
+                    </div>
+                    <!-- creator 2 -->
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium text-white flex-shrink-0" style="background: linear-gradient(135deg, #22c55e, #16a34a);">D</div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium truncate">DevPro_陈</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">142 提示词 · 9.8k 收藏</div>
+                      </div>
+                      <button class="px-2 py-1 rounded text-[10px] font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex-shrink-0">已关注</button>
+                    </div>
+                    <!-- creator 3 -->
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium text-white flex-shrink-0" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">夏</div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium truncate">夏目营销笔记</div>
+                        <div class="text-[10px] text-muted-foreground font-mono">67 提示词 · 8.6k 收藏</div>
+                      </div>
+                      <button class="px-2 py-1 rounded text-[10px] font-medium border border-primary text-primary hover:bg-primary/10 transition-colors flex-shrink-0">关注</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 最新发布 -->
+                <div class="rounded-md border border-border bg-card p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="clock" class="w-4 h-4 text-primary"></i>
+                      <h3 class="text-sm font-medium">最新发布</h3>
+                    </div>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--state-success)] animate-pulse"></span>
+                  </div>
+                  <div class="space-y-2.5">
+                    <!-- new 1 -->
+                    <div class="flex items-start gap-2.5 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <div class="w-1.5 h-1.5 rounded-full bg-[var(--state-success)] mt-1.5 flex-shrink-0"></div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">Notion 笔记整理工作流</div>
+                        <div class="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <span>效率星球</span>
+                          <span>·</span>
+                          <span class="font-mono">5 分钟前</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- new 2 -->
+                    <div class="flex items-start gap-2.5 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <div class="w-1.5 h-1.5 rounded-full bg-[var(--state-info)] mt-1.5 flex-shrink-0"></div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">React 性能优化检查清单</div>
+                        <div class="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <span>前端老张</span>
+                          <span>·</span>
+                          <span class="font-mono">18 分钟前</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- new 3 -->
+                    <div class="flex items-start gap-2.5 p-2 rounded-md hover:bg-muted cursor-pointer transition-colors">
+                      <div class="w-1.5 h-1.5 rounded-full bg-[var(--state-warning)] mt-1.5 flex-shrink-0"></div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-medium truncate">面试官角色扮演 Prompt</div>
+                        <div class="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <span>求职小帮手</span>
+                          <span>·</span>
+                          <span class="font-mono">32 分钟前</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 分享 CTA -->
+                <div class="rounded-md border border-border p-4 relative overflow-hidden" style="background: linear-gradient(135deg, color-mix(in srgb, var(--pgt-primary) 16%, transparent), color-mix(in srgb, var(--pgt-primary) 6%, transparent));">
+                  <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full opacity-20" style="background: var(--pgt-primary); filter: blur(20px);"></div>
+                  <div class="relative">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="gift" class="w-4 h-4 text-primary"></i>
+                      <h4 class="text-sm font-medium">分享赚取积分</h4>
+                    </div>
+                    <p class="mt-1.5 text-xs text-muted-foreground leading-relaxed">每发布 1 个提示词可得 50 积分，被使用再得 5 积分</p>
+                    <button class="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      <span>立即发布</span>
+                    </button>
+                  </div>
+                </div>
+
+              </aside>
+            </div>
+
+          </div>
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

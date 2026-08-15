@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作流编排</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+      /* Workflow canvas dot-grid background */
+      .wf-canvas-bg {
+        background-color: var(--pgt-background);
+        background-image: radial-gradient(circle, color-mix(in srgb, var(--pgt-border) 80%, transparent) 1px, transparent 1px);
+        background-size: 22px 22px;
+        background-position: 0 0;
+      }
+      /* Node card base */
+      .wf-node {
+        position: absolute;
+        width: 11rem;
+        border-radius: var(--pgt-radius-medium);
+        border-width: 2px;
+        background-color: var(--pgt-card);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+        cursor: pointer;
+        transition: box-shadow 0.15s ease, transform 0.15s ease;
+      }
+      .wf-node:hover { transform: translateY(-1px); }
+      .wf-node-selected {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--pgt-primary) 28%, transparent),
+                    0 0 22px color-mix(in srgb, var(--pgt-primary) 22%, transparent),
+                    0 4px 12px rgba(0,0,0,0.35) !important;
+      }
+      /* range slider accent */
+      input[type="range"] { accent-color: var(--pgt-primary); }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+      <!-- ===== Left Sidebar (240px) ===== -->
+      <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+        <!-- App logo -->
+        <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+          </div>
+          <span class="font-semibold text-sm">PromptGen</span>
+          <span class="text-xs text-muted-foreground">v1.0</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+          <a href="#" data-dom-id="nav-dashboard" data-nav-key="dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i>
+            <span>仪表盘</span>
+          </a>
+          <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+            <span>主工作台</span>
+          </a>
+          <a href="#" data-dom-id="nav-management" data-nav-key="management" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+            <span>提示词管理</span>
+          </a>
+          <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+            <span>安全检查</span>
+          </a>
+          <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+            <span>设置</span>
+          </a>
+        </nav>
+
+        <!-- LLM connection status -->
+        <div class="p-3 flex-shrink-0 border-t border-border">
+          <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+            <span class="text-sm">GPT-4 Turbo</span>
+            <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ===== Main Area ===== -->
+      <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+        <!-- Top bar -->
+        <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+          <h1 class="text-base font-semibold" data-slot="pageTitle">工作流编排</h1>
+          <div class="flex items-center gap-2">
+            <!-- Search -->
+            <div class="relative">
+              <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+              <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+            </div>
+            <!-- Notification bell -->
+            <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+            <!-- User avatar -->
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="flex-1 flex flex-col overflow-hidden min-h-0" data-slot="pageContent" data-scroll-region="primary">
+
+          <!-- ===== 1. Workflow toolbar ===== -->
+          <div class="flex-shrink-0 border-b border-border bg-card px-4 py-2.5 flex items-center justify-between">
+            <!-- Left: workflow name + save status -->
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="workflow" class="w-4 h-4 text-muted-foreground flex-shrink-0"></i>
+              <input type="text" value="内容创作流水线 v2" aria-label="工作流名称" class="bg-transparent border-0 border-b border-transparent hover:border-border focus:border-primary focus:outline-none px-0 py-0.5 text-sm font-medium text-foreground transition-colors w-48" />
+              <div class="flex items-center gap-1.5 text-xs text-muted-foreground flex-shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--state-success)]"></span>
+                <span>已保存 · 2 分钟前</span>
+              </div>
+              <span class="text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0" style="background-color: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">草稿</span>
+            </div>
+            <!-- Right: action buttons -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button type="button" data-dom-id="wf-run" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>运行测试</span>
+              </button>
+              <button type="button" data-dom-id="wf-save" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>保存工作流</span>
+              </button>
+              <button type="button" data-dom-id="wf-publish" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                <span>发布</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== 2/3/4. Three-panel area ===== -->
+          <div class="flex-1 flex overflow-hidden min-h-0">
+
+            <!-- ===== Left: Node palette (w-56) ===== -->
+            <aside class="w-56 flex-shrink-0 border-r border-border bg-card flex flex-col overflow-hidden">
+              <div class="px-3 py-2.5 border-b border-border flex items-center justify-between">
+                <span class="text-xs font-medium text-muted-foreground uppercase tracking-wide">节点类型</span>
+                <i data-lucide="search" class="w-3.5 h-3.5 text-muted-foreground"></i>
+              </div>
+              <div class="flex-1 overflow-y-auto p-2 space-y-3">
+
+                <!-- Input nodes group -->
+                <div>
+                  <div class="flex items-center gap-1.5 px-1.5 py-1">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background: var(--state-info);"></span>
+                    <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">输入节点</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div data-dom-id="wf-add-node" class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-info) 15%, transparent); color: var(--state-info);">
+                        <i data-lucide="type" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">文本输入</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-info) 15%, transparent); color: var(--state-info);">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">文件上传</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-info) 15%, transparent); color: var(--state-info);">
+                        <i data-lucide="braces" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">变量注入</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Process nodes group -->
+                <div>
+                  <div class="flex items-center gap-1.5 px-1.5 py-1">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background: var(--pgt-primary);"></span>
+                    <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">处理节点</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">LLM 生成</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-warning) 15%, transparent); color: var(--state-warning);">
+                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">条件分支</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                        <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">循环</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                        <i data-lucide="equal" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">变量赋值</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">格式转换</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Output nodes group -->
+                <div>
+                  <div class="flex items-center gap-1.5 px-1.5 py-1">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background: var(--state-success);"></span>
+                    <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">输出节点</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-success) 15%, transparent); color: var(--state-success);">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">文本输出</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-success) 15%, transparent); color: var(--state-success);">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">保存笔记</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-success) 15%, transparent); color: var(--state-success);">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">导出文件</span>
+                    </div>
+                    <div class="group flex items-center gap-2 px-2 py-1.5 rounded-md border border-transparent hover:border-border hover:bg-muted cursor-grab active:cursor-grabbing transition-colors">
+                      <i data-lucide="grip-vertical" class="w-3 h-3 text-muted-foreground/40 group-hover:text-muted-foreground flex-shrink-0"></i>
+                      <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-success) 15%, transparent); color: var(--state-success);">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <span class="text-xs flex-1">发送通知</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <!-- Palette footer hint -->
+              <div class="flex-shrink-0 border-t border-border px-3 py-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                <i data-lucide="hand" class="w-3 h-3"></i>
+                <span>拖拽节点到画布</span>
+              </div>
+            </aside>
+
+            <!-- ===== Center: Canvas (flex-1) ===== -->
+            <div class="flex-1 overflow-auto relative wf-canvas-bg min-h-0">
+
+              <!-- Canvas inner surface -->
+              <div class="relative" style="width: 100%; height: 100%; min-width: 980px; min-height: 500px;">
+
+                <!-- SVG connection layer -->
+                <svg class="absolute inset-0 w-full h-full" style="overflow: visible; pointer-events: none;" aria-hidden="true">
+                  <defs>
+                    <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--pgt-muted-foreground)"/>
+                    </marker>
+                    <marker id="wf-arrow-true" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--state-success)"/>
+                    </marker>
+                    <marker id="wf-arrow-false" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--state-warning)"/>
+                    </marker>
+                  </defs>
+
+                  <!-- 1 -> 2 (input -> LLM outline) horizontal -->
+                  <path d="M 200 112 C 230 112, 230 112, 260 112" fill="none" stroke="var(--pgt-muted-foreground)" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+                  <!-- 2 -> 3 (LLM outline -> condition) horizontal -->
+                  <path d="M 436 112 C 466 112, 466 112, 496 112" fill="none" stroke="var(--pgt-muted-foreground)" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+                  <!-- 3 -> 4 (condition TRUE -> LLM expand) horizontal, green -->
+                  <path d="M 672 112 C 702 112, 702 112, 732 112" fill="none" stroke="var(--state-success)" stroke-width="1.8" marker-end="url(#wf-arrow-true)"/>
+                  <text x="704" y="104" text-anchor="middle" font-size="10" font-family="var(--pgt-font-mono)" fill="var(--state-success)">是</text>
+
+                  <!-- 4 -> 5 (LLM expand -> save note) vertical down -->
+                  <path d="M 820 144 C 820 180, 820 260, 820 300" fill="none" stroke="var(--pgt-muted-foreground)" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+                  <!-- 3 -> 5 (condition FALSE -> save note, skip expansion) curve, yellow -->
+                  <path d="M 584 144 C 584 220, 640 300, 732 332" fill="none" stroke="var(--state-warning)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#wf-arrow-false)"/>
+                  <text x="600" y="235" text-anchor="middle" font-size="10" font-family="var(--pgt-font-mono)" fill="var(--state-warning)">否</text>
+
+                </svg>
+
+                <!-- Node 1: Input — 主题描述 (blue) -->
+                <div class="wf-node" style="left: 24px; top: 80px; border-color: var(--state-info);">
+                  <div class="flex items-center gap-2 p-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-info) 15%, transparent); color: var(--state-info);">
+                      <i data-lucide="type" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-medium truncate">主题描述</div>
+                      <div class="text-[11px] text-muted-foreground">输入节点</div>
+                    </div>
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--state-success);" title="就绪"></span>
+                  </div>
+                  <div class="px-2.5 pb-2 -mt-1">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--state-info) 12%, transparent); color: var(--state-info);">{{主题描述}}</span>
+                  </div>
+                </div>
+
+                <!-- Node 2: LLM — 大纲生成 (indigo, SELECTED) -->
+                <div data-dom-id="wf-node-config" class="wf-node wf-node-selected" style="left: 260px; top: 80px; border-color: var(--pgt-primary);">
+                  <div class="flex items-center gap-2 p-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                      <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-medium truncate">大纲生成</div>
+                      <div class="text-[11px] text-muted-foreground">LLM · 处理节点</div>
+                    </div>
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--state-success);" title="就绪"></span>
+                  </div>
+                  <div class="px-2.5 pb-2 -mt-1 flex items-center gap-1">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--pgt-primary) 12%, transparent); color: var(--pgt-primary);">{{大纲结果}}</span>
+                    <span class="text-[10px] text-muted-foreground ml-auto">GPT-4 Turbo</span>
+                  </div>
+                </div>
+
+                <!-- Node 3: Condition — 字数>1000? (yellow) -->
+                <div class="wf-node" style="left: 496px; top: 80px; border-color: var(--state-warning);">
+                  <div class="flex items-center gap-2 p-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-warning) 15%, transparent); color: var(--state-warning);">
+                      <i data-lucide="git-branch" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-medium truncate">字数 &gt; 1000?</div>
+                      <div class="text-[11px] text-muted-foreground">条件分支</div>
+                    </div>
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--state-success);" title="就绪"></span>
+                  </div>
+                  <div class="px-2.5 pb-2 -mt-1 flex items-center gap-1">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">是</span>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--state-warning) 14%, transparent); color: var(--state-warning);">否</span>
+                  </div>
+                </div>
+
+                <!-- Node 4: LLM — 正文扩写 (indigo) -->
+                <div class="wf-node" style="left: 732px; top: 80px; border-color: var(--pgt-primary);">
+                  <div class="flex items-center gap-2 p-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--pgt-primary) 15%, transparent); color: var(--pgt-primary);">
+                      <i data-lucide="pen-line" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-medium truncate">正文扩写</div>
+                      <div class="text-[11px] text-muted-foreground">LLM · 处理节点</div>
+                    </div>
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--state-success);" title="就绪"></span>
+                  </div>
+                  <div class="px-2.5 pb-2 -mt-1 flex items-center gap-1">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--pgt-primary) 12%, transparent); color: var(--pgt-primary);">{{正文结果}}</span>
+                    <span class="text-[10px] text-muted-foreground ml-auto">GPT-4 Turbo</span>
+                  </div>
+                </div>
+
+                <!-- Node 5: Output — 保存笔记 (green) -->
+                <div class="wf-node" style="left: 732px; top: 300px; border-color: var(--state-success);">
+                  <div class="flex items-center gap-2 p-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--state-success) 15%, transparent); color: var(--state-success);">
+                      <i data-lucide="bookmark" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-medium truncate">保存笔记</div>
+                      <div class="text-[11px] text-muted-foreground">输出节点</div>
+                    </div>
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--state-success);" title="就绪"></span>
+                  </div>
+                  <div class="px-2.5 pb-2 -mt-1">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, var(--state-success) 12%, transparent); color: var(--state-success);">→ 笔记库</span>
+                  </div>
+                </div>
+
+                <!-- Zoom controls (bottom-right) -->
+                <div class="absolute bottom-4 right-4 flex items-center gap-0.5 bg-card border border-border rounded-md p-1 shadow-lg z-10">
+                  <button type="button" aria-label="放大" class="w-7 h-7 flex items-center justify-center hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                  </button>
+                  <span class="text-xs text-muted-foreground px-1.5 font-mono select-none">100%</span>
+                  <button type="button" aria-label="缩小" class="w-7 h-7 flex items-center justify-center hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors">
+                    <i data-lucide="minus" class="w-4 h-4"></i>
+                  </button>
+                  <div class="w-px h-5 bg-border mx-0.5"></div>
+                  <button type="button" aria-label="适配画布" class="w-7 h-7 flex items-center justify-center hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <!-- Canvas mini-status (top-left) -->
+                <div class="absolute top-3 left-3 flex items-center gap-2 text-[11px] text-muted-foreground bg-card/80 backdrop-blur-sm border border-border rounded px-2 py-1 z-10">
+                  <i data-lucide="git-fork" class="w-3 h-3"></i>
+                  <span>5 个节点 · 5 条连接</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ===== Right: Property panel (w-80) ===== -->
+            <aside class="w-80 flex-shrink-0 border-l border-border bg-card flex flex-col overflow-hidden">
+              <!-- Header -->
+              <div class="px-4 py-2.5 border-b border-border flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--pgt-primary);"></span>
+                  <span class="text-sm font-medium">节点属性</span>
+                </div>
+                <button type="button" aria-label="关闭面板" class="text-muted-foreground hover:text-foreground transition-colors">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Scrollable property content -->
+              <div class="flex-1 overflow-y-auto p-4 space-y-4">
+
+                <!-- Node name (editable) -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">节点名称</label>
+                  <input type="text" value="LLM：大纲生成" class="w-full h-8 px-2.5 rounded-md border border-input bg-muted text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                </div>
+
+                <!-- Node type badge -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">节点类型</label>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium" style="background: color-mix(in srgb, var(--pgt-primary) 14%, transparent); color: var(--pgt-primary);">
+                      <i data-lucide="sparkles" class="w-3 h-3"></i>
+                      处理节点
+                    </span>
+                    <span class="text-xs text-muted-foreground">LLM 生成</span>
+                  </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="h-px bg-border"></div>
+
+                <!-- Model select -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">模型</label>
+                  <div class="relative">
+                    <select class="w-full h-9 pl-2.5 pr-8 rounded-md border border-input bg-muted text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer">
+                      <option selected>GPT-4 Turbo</option>
+                      <option>GPT-4o</option>
+                      <option>GPT-3.5 Turbo</option>
+                      <option>Claude 3 Opus</option>
+                      <option>Claude 3.5 Sonnet</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="w-4 h-4 absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+                  </div>
+                </div>
+
+                <!-- System prompt textarea -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">系统提示词</label>
+                  <textarea rows="3" class="w-full px-2.5 py-2 rounded-md border border-input bg-muted text-xs font-mono leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-ring" placeholder="输入系统提示词...">你是一位专业的内容策划师。请根据用户提供的主题，生成一份结构清晰的文章大纲。大纲应包含引言、3-5 个核心章节和结语，每章需附简要说明与预期字数。</textarea>
+                </div>
+
+                <!-- Temperature slider -->
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-xs text-muted-foreground">温度</label>
+                    <span class="text-xs font-mono font-medium text-primary">0.7</span>
+                  </div>
+                  <input type="range" min="0" max="2" step="0.1" value="0.7" class="w-full h-1.5 cursor-pointer" />
+                  <div class="flex justify-between mt-1 text-[10px] text-muted-foreground">
+                    <span>精确</span>
+                    <span>平衡</span>
+                    <span>创意</span>
+                  </div>
+                </div>
+
+                <!-- Max tokens -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">最大 Token</label>
+                  <input type="number" value="2000" min="1" max="128000" class="w-full h-8 px-2.5 rounded-md border border-input bg-muted text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring" />
+                </div>
+
+                <!-- Divider -->
+                <div class="h-px bg-border"></div>
+
+                <!-- Input variable binding -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">输入变量绑定</label>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 px-2 py-1.5 rounded-md border border-border bg-muted/40">
+                      <i data-lucide="link" class="w-3 h-3 text-muted-foreground flex-shrink-0"></i>
+                      <span class="text-xs font-mono" style="color: var(--state-info);">{{主题描述}}</span>
+                      <i data-lucide="arrow-right" class="w-3 h-3 text-muted-foreground flex-shrink-0"></i>
+                      <span class="text-xs text-muted-foreground truncate">输入：主题描述</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Output variable -->
+                <div>
+                  <label class="text-xs text-muted-foreground block mb-1.5">输出变量名</label>
+                  <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-dashed" style="border-color: var(--pgt-primary); background: color-mix(in srgb, var(--pgt-primary) 8%, transparent);">
+                    <i data-lucide="braces" class="w-3.5 h-3.5 flex-shrink-0" style="color: var(--pgt-primary);"></i>
+                    <span class="text-sm font-mono" style="color: var(--pgt-primary);">{{大纲结果}}</span>
+                    <button type="button" aria-label="复制变量名" class="ml-auto text-muted-foreground hover:text-foreground transition-colors">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Footer actions -->
+              <div class="flex-shrink-0 border-t border-border p-3 flex gap-2">
+                <button type="button" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" style="color: var(--state-error); border-color: color-mix(in srgb, var(--state-error) 30%, var(--pgt-border));">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>删除节点</span>
+                </button>
+                <button type="button" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>复制节点</span>
+                </button>
+              </div>
+            </aside>
+
+          </div>
+
+          <!-- ===== 5. Bottom execution log bar (collapsible) ===== -->
+          <div class="flex-shrink-0 border-t border-border bg-card">
+            <!-- Log header (toggle) -->
+            <button type="button" class="w-full px-4 py-2 flex items-center justify-between hover:bg-muted transition-colors" aria-expanded="true">
+              <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                <span class="text-sm font-medium">执行日志</span>
+                <span class="text-[11px] px-1.5 py-0.5 rounded font-medium" style="background: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">上次运行 · 成功</span>
+                <span class="text-[11px] text-muted-foreground">3.2s · 5 节点</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-muted-foreground">14:23:05</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted-foreground"></i>
+              </div>
+            </button>
+            <!-- Log content -->
+            <div class="px-4 pb-2 space-y-0.5 font-mono text-[11px] leading-relaxed">
+              <div class="flex items-start gap-2 py-0.5">
+                <span class="text-muted-foreground flex-shrink-0">[14:23:01]</span>
+                <span class="flex-shrink-0" style="color: var(--state-info);">INFO</span>
+                <span class="text-muted-foreground">节点"输入：主题描述"执行完成 (0.1s)</span>
+              </div>
+              <div class="flex items-start gap-2 py-0.5">
+                <span class="text-muted-foreground flex-shrink-0">[14:23:02]</span>
+                <span class="flex-shrink-0" style="color: var(--state-info);">INFO</span>
+                <span class="text-muted-foreground">节点"LLM：大纲生成"调用 GPT-4 Turbo，消耗 1,247 tokens</span>
+              </div>
+              <div class="flex items-start gap-2 py-0.5">
+                <span class="text-muted-foreground flex-shrink-0">[14:23:05]</span>
+                <span class="flex-shrink-0" style="color: var(--state-success);">SUCCESS</span>
+                <span style="color: var(--state-success);">工作流执行完成，总计耗时 3.2s</span>
+              </div>
+            </div>
+          </div>
+
+        </main>
+
+      </div>
+
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔记编辑</title>
+    <style id="theme-vars">
+/* ============================================================
+   Prompt Generation Tool — Brand CSS
+   Dark Tech Aesthetic | Indigo Primary | Free-Explore Mode
+   Brand Prefix: pgt
+   ============================================================ */
+
+/* ---- Root Tokens (Light mode — not primary, but required) ---- */
+:root {
+  --pgt-primary-50: #eef2ff;
+  --pgt-primary-100: #e0e7ff;
+  --pgt-primary-200: #c7d2fe;
+  --pgt-primary-300: #a5b4fc;
+  --pgt-primary-400: #818cf8;
+  --pgt-primary-500: #6366f1;
+  --pgt-primary-600: #4f46e5;
+  --pgt-primary-700: #4338ca;
+  --pgt-primary-800: #3730a3;
+  --pgt-primary-900: #312e81;
+  --pgt-primary-950: #1e1b4b;
+
+  --pgt-neutral-50: #fafafa;
+  --pgt-neutral-100: #f4f4f5;
+  --pgt-neutral-200: #e4e4e7;
+  --pgt-neutral-300: #d4d4d8;
+  --pgt-neutral-400: #a1a1aa;
+  --pgt-neutral-500: #71717a;
+  --pgt-neutral-600: #52525b;
+  --pgt-neutral-700: #3f3f46;
+  --pgt-neutral-800: #27272a;
+  --pgt-neutral-900: #18181b;
+  --pgt-neutral-950: #09090b;
+
+  --pgt-background: #fafafa;
+  --pgt-foreground: #18181b;
+  --pgt-card: #ffffff;
+  --pgt-card-foreground: #18181b;
+  --pgt-popover: #ffffff;
+  --pgt-popover-foreground: #18181b;
+  --pgt-primary: #6366f1;
+  --pgt-primary-foreground: #ffffff;
+  --pgt-muted: #f4f4f5;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #e4e4e7;
+  --pgt-input: #e4e4e7;
+  --pgt-ring: #6366f1;
+
+  --state-success: #22c55e;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  --pgt-radius-small: 4px;
+  --pgt-radius-medium: 8px;
+  --pgt-radius-large: 12px;
+  --pgt-radius-full: 9999px;
+
+  --pgt-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --pgt-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* ---- Dark Mode (Primary Theme) ---- */
+.dark {
+  --pgt-background: #0a0a0f;
+  --pgt-foreground: #e4e4e7;
+  --pgt-card: #14141c;
+  --pgt-card-foreground: #e4e4e7;
+  --pgt-popover: #1a1a26;
+  --pgt-popover-foreground: #e4e4e7;
+  --pgt-primary: #818cf8;
+  --pgt-primary-foreground: #1e1b4b;
+  --pgt-muted: #1a1a26;
+  --pgt-muted-foreground: #71717a;
+  --pgt-border: #27272a;
+  --pgt-input: #27272a;
+  --pgt-ring: #818cf8;
+}
+
+/* ---- Typography Classes ---- */
+.pgt-h1 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.pgt-h2 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.pgt-h3 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.pgt-h4 {
+  font-family: var(--pgt-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.pgt-body {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.pgt-body-sm {
+  font-family: var(--pgt-font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.pgt-mono {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.pgt-mono-sm {
+  font-family: var(--pgt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pgt-background);
+    --color-foreground: var(--pgt-foreground);
+    --color-card: var(--pgt-card);
+    --color-card-foreground: var(--pgt-card-foreground);
+    --color-popover: var(--pgt-popover);
+    --color-popover-foreground: var(--pgt-popover-foreground);
+    --color-primary: var(--pgt-primary);
+    --color-primary-foreground: var(--pgt-primary-foreground);
+    --color-muted: var(--pgt-muted);
+    --color-muted-foreground: var(--pgt-muted-foreground);
+    --color-border: var(--pgt-border);
+    --color-input: var(--pgt-input);
+    --color-ring: var(--pgt-ring);
+    --radius-sm: var(--pgt-radius-small);
+    --radius-md: var(--pgt-radius-medium);
+    --radius-lg: var(--pgt-radius-large);
+  }
+  @layer base {
+    body { background: var(--pgt-background); color: var(--pgt-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pgt-background); }
+      .text-background { color: var(--pgt-background); }
+      .border-background { border-color: var(--pgt-background); }
+      .ring-background { --tw-ring-color: var(--pgt-background); }
+      .bg-foreground { background-color: var(--pgt-foreground); }
+      .text-foreground { color: var(--pgt-foreground); }
+      .border-foreground { border-color: var(--pgt-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pgt-foreground); }
+      .bg-card { background-color: var(--pgt-card); }
+      .text-card { color: var(--pgt-card); }
+      .border-card { border-color: var(--pgt-card); }
+      .ring-card { --tw-ring-color: var(--pgt-card); }
+      .bg-card-foreground { background-color: var(--pgt-card-foreground); }
+      .text-card-foreground { color: var(--pgt-card-foreground); }
+      .border-card-foreground { border-color: var(--pgt-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pgt-card-foreground); }
+      .bg-popover { background-color: var(--pgt-popover); }
+      .text-popover { color: var(--pgt-popover); }
+      .border-popover { border-color: var(--pgt-popover); }
+      .ring-popover { --tw-ring-color: var(--pgt-popover); }
+      .bg-popover-foreground { background-color: var(--pgt-popover-foreground); }
+      .text-popover-foreground { color: var(--pgt-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pgt-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pgt-popover-foreground); }
+      .bg-primary { background-color: var(--pgt-primary); }
+      .text-primary { color: var(--pgt-primary); }
+      .border-primary { border-color: var(--pgt-primary); }
+      .ring-primary { --tw-ring-color: var(--pgt-primary); }
+      .bg-primary-foreground { background-color: var(--pgt-primary-foreground); }
+      .text-primary-foreground { color: var(--pgt-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pgt-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pgt-primary-foreground); }
+      .bg-muted { background-color: var(--pgt-muted); }
+      .text-muted { color: var(--pgt-muted); }
+      .border-muted { border-color: var(--pgt-muted); }
+      .ring-muted { --tw-ring-color: var(--pgt-muted); }
+      .bg-muted-foreground { background-color: var(--pgt-muted-foreground); }
+      .text-muted-foreground { color: var(--pgt-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pgt-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pgt-muted-foreground); }
+      .bg-border { background-color: var(--pgt-border); }
+      .text-border { color: var(--pgt-border); }
+      .border-border { border-color: var(--pgt-border); }
+      .ring-border { --tw-ring-color: var(--pgt-border); }
+      .bg-input { background-color: var(--pgt-input); }
+      .text-input { color: var(--pgt-input); }
+      .border-input { border-color: var(--pgt-input); }
+      .ring-input { --tw-ring-color: var(--pgt-input); }
+      .bg-ring { background-color: var(--pgt-ring); }
+      .text-ring { color: var(--pgt-ring); }
+      .border-ring { border-color: var(--pgt-ring); }
+      .ring-ring { --tw-ring-color: var(--pgt-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<div class="flex h-screen overflow-hidden min-h-0 bg-background text-foreground" data-viewport-mode="app-shell">
+
+  <!-- ===== Left Sidebar (240px) ===== -->
+  <aside class="w-60 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+    <!-- App logo -->
+    <div class="h-14 flex-shrink-0 border-b border-border px-4 flex items-center gap-2">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--pgt-primary), color-mix(in srgb, var(--pgt-primary) 65%, transparent));">
+        <i data-lucide="sparkles" class="w-4 h-4 text-primary-foreground"></i>
+      </div>
+      <span class="font-semibold text-sm">PromptGen</span>
+      <span class="text-xs text-muted-foreground">v1.0</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-3 space-y-1" aria-label="主导航">
+      <a href="#" data-dom-id="nav-workspace" data-nav-key="workspace" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="layout-template" class="w-4 h-4 flex-shrink-0"></i>
+        <span>主工作台</span>
+      </a>
+      <a href="#" data-dom-id="nav-management" data-nav-key="management" data-active="true" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary/10 text-primary font-medium cursor-pointer">
+        <i data-lucide="library" class="w-4 h-4 flex-shrink-0"></i>
+        <span>提示词管理</span>
+      </a>
+      <a href="#" data-dom-id="nav-security" data-nav-key="security" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+        <span>安全检查</span>
+      </a>
+      <a href="#" data-dom-id="nav-settings" data-nav-key="settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+        <i data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+        <span>设置</span>
+      </a>
+    </nav>
+
+    <!-- LLM connection status -->
+    <div class="p-3 flex-shrink-0 border-t border-border">
+      <div class="text-xs text-muted-foreground mb-2">LLM 状态</div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[var(--state-success)] flex-shrink-0"></span>
+        <span class="text-sm">GPT-4 Turbo</span>
+        <span class="ml-auto text-xs px-1.5 py-0.5 rounded font-medium" style="background-color: color-mix(in srgb, var(--state-success) 14%, transparent); color: var(--state-success);">已连接</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ===== Main Area ===== -->
+  <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+
+    <!-- Top bar -->
+    <header class="h-14 flex-shrink-0 border-b border-border flex items-center justify-between px-6">
+      <h1 class="text-base font-semibold" data-slot="pageTitle">笔记编辑</h1>
+      <div class="flex items-center gap-2">
+        <!-- Search -->
+        <div class="relative">
+          <input type="text" aria-label="搜索提示词" placeholder="搜索提示词..." class="w-64 h-9 px-3 pr-9 rounded-md border border-input bg-muted text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
+          <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+        </div>
+        <!-- Notification bell -->
+        <button type="button" aria-label="通知" class="w-9 h-9 rounded-md hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+        </button>
+        <!-- User avatar -->
+        <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="flex-1 overflow-hidden min-h-0" data-slot="pageContent">
+      <div class="flex h-full min-h-0">
+
+        <!-- ===== Left Panel — Notes List (260px) ===== -->
+        <aside class="w-64 flex-shrink-0 border-r border-border bg-card flex flex-col">
+
+          <!-- List header -->
+          <div class="h-12 flex-shrink-0 border-b border-border px-4 flex items-center justify-between">
+            <span class="text-sm font-medium">我的笔记</span>
+            <button type="button" data-dom-id="note-back" aria-label="返回管理" class="w-7 h-7 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Category filter -->
+          <div class="p-3 flex-shrink-0 border-b border-border">
+            <div class="text-xs text-muted-foreground uppercase tracking-wide">分类</div>
+            <div class="space-y-1 mt-2">
+              <!-- All notes (active) -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm bg-primary/10 text-primary cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+                  <span>全部笔记</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded font-medium bg-primary/15 text-primary">24</span>
+              </a>
+              <!-- 代码开发 -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                  <span>代码开发</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">8</span>
+              </a>
+              <!-- 创意写作 -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+                  <span>创意写作</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">6</span>
+              </a>
+              <!-- 数据分析 -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                  <span>数据分析</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">5</span>
+              </a>
+              <!-- 教育培训 -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                  <span>教育培训</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">3</span>
+              </a>
+              <!-- 营销文案 -->
+              <a href="#" class="flex items-center justify-between px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+                  <span>营销文案</span>
+                </span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">2</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Notes list -->
+          <div class="flex-1 overflow-y-auto p-2 space-y-1 no-scrollbar">
+            <!-- Note 1 (active) -->
+            <a href="#" class="block p-2.5 rounded-md border border-primary bg-primary/5 cursor-pointer transition-colors">
+              <div class="text-sm font-medium line-clamp-1">代码审查提示词优化记录</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs text-muted-foreground">2026-07-24</span>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-border text-muted-foreground">代码开发</span>
+              </div>
+            </a>
+            <!-- Note 2 -->
+            <a href="#" class="block p-2.5 rounded-md border border-border hover:border-primary/40 cursor-pointer transition-colors">
+              <div class="text-sm font-medium line-clamp-1">创意写作角色设定技巧</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs text-muted-foreground">2026-07-22</span>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-border text-muted-foreground">创意写作</span>
+              </div>
+            </a>
+            <!-- Note 3 -->
+            <a href="#" class="block p-2.5 rounded-md border border-border hover:border-primary/40 cursor-pointer transition-colors">
+              <div class="text-sm font-medium line-clamp-1">数据分析报告格式规范</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs text-muted-foreground">2026-07-20</span>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-border text-muted-foreground">数据分析</span>
+              </div>
+            </a>
+            <!-- Note 4 -->
+            <a href="#" class="block p-2.5 rounded-md border border-border hover:border-primary/40 cursor-pointer transition-colors">
+              <div class="text-sm font-medium line-clamp-1">教育提示词few-shot示例</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs text-muted-foreground">2026-07-18</span>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-border text-muted-foreground">教育培训</span>
+              </div>
+            </a>
+            <!-- Note 5 -->
+            <a href="#" class="block p-2.5 rounded-md border border-border hover:border-primary/40 cursor-pointer transition-colors">
+              <div class="text-sm font-medium line-clamp-1">SEO文案关键词布局</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs text-muted-foreground">2026-07-15</span>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-border text-muted-foreground">营销文案</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- New note button -->
+          <div class="p-3 flex-shrink-0 border-t border-border">
+            <button type="button" data-dom-id="note-new" class="w-full h-9 rounded-md bg-primary text-primary-foreground text-sm font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>新建笔记</span>
+            </button>
+          </div>
+
+        </aside>
+
+        <!-- ===== Right Panel — Note Editor ===== -->
+        <section class="flex-1 flex flex-col min-w-0 bg-background">
+
+          <!-- Editor header -->
+          <div class="h-12 flex-shrink-0 border-b border-border px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-muted-foreground"></i>
+              <span class="text-sm font-medium">编辑笔记</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-dom-id="note-delete" aria-label="删除笔记" class="w-9 h-9 rounded-md flex items-center justify-center text-muted-foreground hover:text-[var(--state-error)] hover:bg-muted transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-dom-id="note-save" class="h-9 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>保存</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editor body -->
+          <div class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar">
+
+            <!-- Title input -->
+            <input type="text" value="代码审查提示词优化记录" class="w-full h-10 px-0 border-0 border-b border-border bg-transparent text-lg font-semibold focus:outline-none focus:border-primary" placeholder="输入笔记标题...">
+
+            <!-- Metadata row -->
+            <div class="flex items-center gap-4 flex-wrap">
+              <!-- Category selector -->
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-muted-foreground">分类</span>
+                <div class="h-9 px-3 rounded-md border border-input bg-muted text-sm flex items-center gap-2 cursor-pointer hover:border-primary/50 transition-colors">
+                  <i data-lucide="code-2" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                  <span>代码开发</span>
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-foreground"></i>
+                </div>
+              </div>
+              <!-- Tags -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-muted-foreground">标签</span>
+                <span class="inline-flex items-center gap-1 h-7 px-2 rounded bg-primary/10 text-primary text-xs">
+                  <span>#安全审查</span>
+                  <button type="button" aria-label="移除标签" class="hover:opacity-70">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                </span>
+                <span class="inline-flex items-center gap-1 h-7 px-2 rounded bg-primary/10 text-primary text-xs">
+                  <span>#代码开发</span>
+                  <button type="button" aria-label="移除标签" class="hover:opacity-70">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                </span>
+                <span class="inline-flex items-center gap-1 h-7 px-2 rounded bg-primary/10 text-primary text-xs">
+                  <span>#优化记录</span>
+                  <button type="button" aria-label="移除标签" class="hover:opacity-70">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                </span>
+                <button type="button" class="h-7 px-2 rounded border border-dashed border-input text-muted-foreground text-xs flex items-center gap-1 hover:text-foreground hover:border-primary/50 transition-colors">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                  <span>添加标签</span>
+                </button>
+              </div>
+              <!-- Date -->
+              <span class="text-xs text-muted-foreground ml-auto">创建于 2026-07-24</span>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-border"></div>
+
+            <!-- Content editor -->
+            <div class="rounded-md border border-border bg-muted/30 overflow-hidden">
+              <!-- Toolbar -->
+              <div class="h-10 border-b border-border px-3 flex items-center gap-1">
+                <button type="button" aria-label="加粗" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="bold" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" aria-label="斜体" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="italic" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" aria-label="代码" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" aria-label="列表" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" aria-label="引用" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                </button>
+                <div class="w-px h-5 bg-border mx-1"></div>
+                <button type="button" aria-label="标题" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="heading" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" aria-label="链接" class="w-7 h-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <!-- Content area -->
+              <div class="p-4 min-h-[300px]">
+                <div class="text-sm leading-relaxed space-y-3">
+                  <h2 class="text-base font-semibold text-foreground">优化背景</h2>
+                  <p class="text-muted-foreground">在使用代码审查提示词时，发现输出结果存在以下问题：</p>
+                  <ol class="list-decimal list-inside space-y-1 text-muted-foreground pl-2">
+                    <li>审查报告过长，缺乏重点</li>
+                    <li>修复建议过于笼统，缺乏可操作性</li>
+                    <li>部分安全风险类型遗漏</li>
+                  </ol>
+                  <h2 class="text-base font-semibold text-foreground pt-2">优化方案</h2>
+                  <ul class="list-disc list-inside space-y-1 text-muted-foreground pl-2">
+                    <li>添加输出长度约束（不超过2000字）</li>
+                    <li>明确修复建议需包含代码示例</li>
+                    <li>改用开放式安全风险描述（覆盖OWASP Top 10）</li>
+                  </ul>
+                  <h2 class="text-base font-semibold text-foreground pt-2">关联提示词</h2>
+                  <p class="text-muted-foreground">原始提示词：代码安全审查专家</p>
+                  <p class="text-muted-foreground">优化后完整度从 <span class="text-foreground font-medium">75%</span> 提升至 <span class="text-[var(--state-success)] font-medium">85%</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linked prompt card -->
+            <div class="rounded-md border border-border bg-card p-3 mt-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="link" class="w-4 h-4 text-primary"></i>
+                <span class="text-sm font-medium">关联提示词</span>
+              </div>
+              <a href="#" class="block mt-2 text-sm text-primary hover:underline cursor-pointer">代码安全审查专家</a>
+              <div class="flex items-center gap-2 mt-1.5 text-xs text-muted-foreground">
+                <span>1,247 字</span>
+                <span class="text-border">·</span>
+                <span>GPT-4</span>
+                <span class="text-border">·</span>
+                <span>完整度 85%</span>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>
