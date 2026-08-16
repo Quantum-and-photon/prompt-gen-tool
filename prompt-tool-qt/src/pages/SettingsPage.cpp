@@ -8,6 +8,7 @@
 #include "core/LLMClient.h"
 #include "core/AutoSaveManager.h"
 #include "core/Logger.h"
+#include "widgets/UpdateDialog.h"
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -798,6 +799,48 @@ void SettingsPage::buildShortcutsPanel(QVBoxLayout* parent)
 // ============================================================
 void SettingsPage::buildAboutPanel(QVBoxLayout* parent)
 {
+    // ---- 软件更新卡片 ----
+    QVBoxLayout* updLayout;
+    auto* updCard = createCard(updLayout);
+    parent->addWidget(updCard);
+
+    auto* updTitle = new QLabel("软件更新");
+    updTitle->setObjectName("SectionHeader");
+    updLayout->addWidget(updTitle);
+
+    auto* updDesc = new QLabel("通过 GitHub Releases 检查并下载新版本（全量文件 + 原地替换）");
+    updDesc->setObjectName("MutedLabel");
+    updLayout->addWidget(updDesc);
+
+    auto* updRow = new QHBoxLayout;
+    updRow->setSpacing(12);
+    auto* curVerLbl = new QLabel("当前版本");
+    curVerLbl->setMinimumWidth(100);
+    curVerLbl->setObjectName("MutedLabel");
+    auto* curVerValue = new QLabel(QString("v%1").arg(
+        QApplication::applicationVersion().isEmpty() ? "1.0.0" : QApplication::applicationVersion()));
+    curVerValue->setObjectName("MonoLabel");
+    updRow->addWidget(curVerLbl);
+    updRow->addWidget(curVerValue);
+    updRow->addStretch();
+
+    m_checkUpdateBtn = createPrimaryButton("检查更新", "refresh");
+    m_checkUpdateBtn->setFixedWidth(110);
+    updRow->addWidget(m_checkUpdateBtn);
+    updLayout->addLayout(updRow);
+
+    m_updateStatusLbl = new QLabel("上次检查时间超过 24 小时后可再次自动检查");
+    m_updateStatusLbl->setObjectName("MutedLabel");
+    m_updateStatusLbl->setWordWrap(true);
+    updLayout->addWidget(m_updateStatusLbl);
+
+    connect(m_checkUpdateBtn, &QPushButton::clicked, this, &SettingsPage::onCheckUpdate);
+
+    // 更新服务信号联动（构造一次，连接一次）
+    auto* svc = UpdateService::instance();
+    connect(svc, &UpdateService::updateAvailable, this, &SettingsPage::onUpdateAvailable);
+    connect(svc, &UpdateService::checkFinished, this, &SettingsPage::onUpdateCheckFinished);
+
     // ---- 版本信息卡片 ----
     QVBoxLayout* verLayout;
     auto* verCard = createCard(verLayout);
@@ -981,4 +1024,64 @@ void SettingsPage::onRestoreDefaults()
 {
     AppContext::instance().config()->restoreDefaults();
     loadConfig();
+}
+
+// ============================================================
+//  软件更新（关于面板）
+// ============================================================
+
+void SettingsPage::onCheckUpdate()
+{
+    if (!m_checkUpdateBtn || !m_updateStatusLbl)
+        return;
+
+    m_updateFromSettings = true;
+    m_checkUpdateBtn->setEnabled(false);
+    m_checkUpdateBtn->setText("检查中...");
+    m_updateStatusLbl->setText("正在连接 GitHub Releases 检查新版本...");
+
+    // manual=true 强制检查，不受 24 小时节流限制
+    UpdateService::instance()->checkForUpdates(true);
+}
+
+void SettingsPage::onUpdateAvailable(const ReleaseInfo& info)
+{
+    // 恢复按钮状态
+    if (m_checkUpdateBtn) {
+        m_checkUpdateBtn->setEnabled(true);
+        m_checkUpdateBtn->setText("检查更新");
+    }
+
+    m_pendingRelease = info;
+
+    // 仅当由设置页发起的检查时弹出对话框（托盘触发/自动检查由 MainWindow 处理）
+    if (m_updateFromSettings) {
+        m_updateFromSettings = false;
+        m_updateStatusLbl->setText(QString("发现新版本 v%1 -> %2").arg(
+            QApplication::applicationVersion().isEmpty() ? "1.0.0" : QApplication::applicationVersion(),
+            info.tag));
+
+        auto* dlg = new UpdateDialog(info, this);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        dlg->show();
+    } else if (m_updateStatusLbl) {
+        m_updateStatusLbl->setText(QString("发现新版本 %1（详见托盘通知）").arg(info.tag));
+    }
+}
+
+void SettingsPage::onUpdateCheckFinished(bool hasUpdate, const QString& message)
+{
+    if (hasUpdate)
+        return;   // 有更新时由 onUpdateAvailable 处理
+
+    if (m_checkUpdateBtn) {
+        m_checkUpdateBtn->setEnabled(true);
+        m_checkUpdateBtn->setText("检查更新");
+    }
+
+    // 仅当由设置页发起时更新状态文案，避免覆盖自动检查期间的提示
+    if (m_updateFromSettings) {
+        m_updateFromSettings = false;
+        m_updateStatusLbl->setText(message);
+    }
 }

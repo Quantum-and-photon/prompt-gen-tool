@@ -1,8 +1,8 @@
 @echo off
 call "D:\VisualStudio\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 set "PATH=D:\VisualStudio\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;D:\VisualStudio\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
-set "SRC=d:\code\Trae\ÌáÊ¾´ÊÉú³É¹¤¾ß\prompt-tool-qt"
-set "BUILD=d:\code\Trae\ÌáÊ¾´ÊÉú³É¹¤¾ß\prompt-tool-qt\build-verify"
+set "SRC=d:\code\Trae\ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½\prompt-tool-qt"
+set "BUILD=d:\code\Trae\ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½\prompt-tool-qt\build-verify"
 if exist "%BUILD%" rmdir /s /q "%BUILD%"
 mkdir "%BUILD%" 2>nul
 cd /d "%BUILD%"

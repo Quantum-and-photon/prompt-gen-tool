@@ -13,6 +13,8 @@
 #include <QLabel>
 #include <QStackedWidget>
 
+#include "core/UpdateService.h"
+
 // 设置页面 - 左侧分类导航 + 右侧分类面板切换
 class SettingsPage : public BasePage
 {
@@ -26,6 +28,9 @@ private slots:
     void onReset();
     void onRestoreDefaults();
     void onCategoryChanged(int index);
+    void onCheckUpdate();
+    void onUpdateAvailable(const ReleaseInfo& info);
+    void onUpdateCheckFinished(bool hasUpdate, const QString& message);
 
 private:
     void buildUI();
@@ -81,4 +86,10 @@ private:
 
     // 已连接模型
     QTableWidget* m_modelsTable = nullptr;
+
+    // 软件更新（关于面板）
+    QPushButton* m_checkUpdateBtn = nullptr;
+    QLabel* m_updateStatusLbl = nullptr;
+    ReleaseInfo m_pendingRelease;
+    bool m_updateFromSettings = false;
 };
