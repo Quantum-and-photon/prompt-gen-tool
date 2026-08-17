@@ -854,7 +854,8 @@ void SettingsPage::buildAboutPanel(QVBoxLayout* parent)
     const QString logDir = QFileInfo(Logger::instance().logFilePath()).absolutePath();
     const QList<InfoRow> infos = {
         {"应用名称", "PromptGen Tool - 提示词生成工具"},
-        {"当前版本", QApplication::applicationVersion().isEmpty() ? "1.0.0" : QApplication::applicationVersion()},
+        {"当前版本", QString("v%1").arg(
+            QApplication::applicationVersion().isEmpty() ? "1.0.0" : QApplication::applicationVersion())},
         {"构建框架", QString("Qt %1 (MSVC x64)").arg(QT_VERSION_STR)},
         {"数据目录", QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)},
         {"日志目录", logDir},

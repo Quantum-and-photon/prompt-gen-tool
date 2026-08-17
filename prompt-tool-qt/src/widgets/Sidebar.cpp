@@ -6,6 +6,7 @@
 #include <QSignalMapper>
 #include <QStyle>
 #include <QScrollArea>
+#include <QCoreApplication>
 
 Sidebar::Sidebar(QWidget* parent)
     : QWidget(parent)
@@ -28,7 +29,10 @@ Sidebar::Sidebar(QWidget* parent)
     logoIcon->setPixmap(IconLoader::sparkles(18).pixmap(18, 18));
     auto* logoText = new QLabel("PromptGen");
     logoText->setObjectName("SidebarLogo");
-    auto* versionLabel = new QLabel("v1.0");
+    auto* versionLabel = new QLabel(QStringLiteral("v%1").arg(
+        QCoreApplication::applicationVersion().isEmpty()
+            ? QStringLiteral("1.0.0")
+            : QCoreApplication::applicationVersion()));
     versionLabel->setStyleSheet("color: #71717a; font-size: 11px;");
 
     logoLayout->addWidget(logoIcon);

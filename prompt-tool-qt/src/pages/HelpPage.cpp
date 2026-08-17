@@ -15,6 +15,7 @@
 #include <QTableWidgetItem>
 #include <QListWidgetItem>
 #include <QMessageBox>
+#include <QCoreApplication>
 
 // ============================================================
 //  HelpPage — 帮助中心
@@ -105,10 +106,13 @@ void HelpPage::buildMainArea(QVBoxLayout* parent)
         cardLayout->addWidget(appName);
 
         auto* descLabel = new QLabel(
-            "PromptGenTool 是一款专业的 AI 提示词管理与优化工具，"
+            QStringLiteral("PromptGenTool 是一款专业的 AI 提示词管理与优化工具，"
             "支持提示词全生命周期管理、多模型测试、安全检查与数据分析。\n\n"
-            "版本：1.0.0\n"
-            "技术栈：Qt 6 / C++ 17 / SQLite");
+            "版本：%1\n"
+            "技术栈：Qt 6 / C++ 17 / SQLite").arg(
+                QCoreApplication::applicationVersion().isEmpty()
+                    ? QStringLiteral("1.0.0")
+                    : QCoreApplication::applicationVersion()));
         descLabel->setObjectName("MutedLabel");
         descLabel->setWordWrap(true);
         cardLayout->addWidget(descLabel);

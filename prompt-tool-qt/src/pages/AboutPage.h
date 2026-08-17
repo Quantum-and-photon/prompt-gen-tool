@@ -1,7 +1,7 @@
 #pragma once
 
 // ============================================================
-//  AboutPage.h — P-06 关于页面
+//  AboutPage.h - P-06 关于页面
 //  版本信息 / 开源许可 / 更新检查 / 反馈渠道
 // ============================================================
 
@@ -19,6 +19,7 @@
 
 #include "core/BrandTokens.h"
 #include "core/IconLoader.h"
+#include "core/UpdateService.h"
 
 // 关于页面
 class AboutPage : public BasePage
@@ -32,7 +33,8 @@ protected:
 
 private slots:
     void onCheckUpdate();
-    void onAutoUpdateToggled(bool checked);
+    void onUpdateAvailable(const ReleaseInfo& info);
+    void onUpdateCheckFinished(bool hasUpdate, const QString& message);
 
 private:
     void buildUI();
@@ -41,5 +43,7 @@ private:
 
     QLabel*    m_versionLabel      = nullptr;
     QLabel*    m_updateStatusLabel = nullptr;
+    QPushButton* m_checkBtn        = nullptr;
     QCheckBox* m_autoUpdateCheck   = nullptr;
+    bool m_updateFromAbout = false;
 };

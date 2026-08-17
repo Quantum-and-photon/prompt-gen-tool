@@ -70,7 +70,11 @@ void UpdateService::setAssetName(const QString& name)
 
 QString UpdateService::localVersion() const
 {
-    return QCoreApplication::applicationVersion();
+    const QString raw = QCoreApplication::applicationVersion();
+    // 统一返回带 v 前缀的格式，与 GitHub Release tag 一致
+    if (raw.startsWith(QLatin1Char('v')) || raw.startsWith(QLatin1Char('V')))
+        return raw;
+    return QStringLiteral("v%1").arg(raw);
 }
 
 bool UpdateService::isNewerVersion(const QString& remote, const QString& local)
